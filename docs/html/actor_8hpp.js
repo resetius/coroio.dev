@@ -8,5 +8,9 @@ var actor_8hpp =
     [ "NNet::NActors::ICoroActor", "classNNet_1_1NActors_1_1ICoroActor.html", "classNNet_1_1NActors_1_1ICoroActor" ],
     [ "NNet::NActors::IBehavior", "classNNet_1_1NActors_1_1IBehavior.html", "classNNet_1_1NActors_1_1IBehavior" ],
     [ "NNet::NActors::TBehavior&lt; TBaseBehavior, TMessages &gt;", "classNNet_1_1NActors_1_1TBehavior.html", "classNNet_1_1NActors_1_1TBehavior" ],
-    [ "NNet::NActors::IBehaviorActor", "classNNet_1_1NActors_1_1IBehaviorActor.html", "classNNet_1_1NActors_1_1IBehaviorActor" ]
+    [ "NNet::NActors::IBehaviorActor", "classNNet_1_1NActors_1_1IBehaviorActor.html", "classNNet_1_1NActors_1_1IBehaviorActor" ],
+    [ "NNet::NActors::TPoison", "structNNet_1_1NActors_1_1TPoison.html", null ],
+    [ "NNet::NActors::TAskState&lt; T &gt;", "classNNet_1_1NActors_1_1TAskState.html", null ],
+    [ "NNet::NActors::TAsk&lt; T &gt;", "classNNet_1_1NActors_1_1TAsk.html", "classNNet_1_1NActors_1_1TAsk" ],
+    [ "NNet::NActors::IActorRuntime", "classNNet_1_1NActors_1_1IActorRuntime.html", "classNNet_1_1NActors_1_1IActorRuntime" ]
 ];
