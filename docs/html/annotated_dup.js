@@ -96,6 +96,7 @@ var annotated_dup =
       [ "TCurrentPoller", "structNNet_1_1TCurrentPoller.html", null ],
       [ "TVoidSuspendedTask", "structNNet_1_1TVoidSuspendedTask.html", null ],
       [ "TVoidSuspendedPromise", "structNNet_1_1TVoidSuspendedPromise.html", null ],
+      [ "TRunQueue", "classNNet_1_1TRunQueue.html", "classNNet_1_1TRunQueue" ],
       [ "TSocketBase", "classNNet_1_1TSocketBase.html", "classNNet_1_1TSocketBase" ],
       [ "TSocketBase&lt; void &gt;", "classNNet_1_1TSocketBase_3_01void_01_4.html", "classNNet_1_1TSocketBase_3_01void_01_4" ],
       [ "TFileOps", "classNNet_1_1TFileOps.html", null ],

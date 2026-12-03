@@ -18,16 +18,17 @@ var searchData=
   ['setnodelay_15',['SetNoDelay',['../classNNet_1_1TSocket.html#a1083033ea4fb3d95f34b0772a8fb1526',1,'NNet::TSocket']]],
   ['setstatus_16',['SetStatus',['../classNNet_1_1TResponse.html#a62381a065a5d753d7ec171eeff956994',1,'NNet::TResponse']]],
   ['setup_17',['Setup',['../classNNet_1_1TSocketBase_3_01void_01_4.html#a5123a941977e3426269c2d9cd9c70c13',1,'NNet::TSocketBase&lt; void &gt;']]],
-  ['size_18',['Size',['../structNNet_1_1NActors_1_1TUnboundedVectorQueue.html#a378f1b5178b9a4b937006aebe9e0f56e',1,'NNet::NActors::TUnboundedVectorQueue']]],
+  ['size_18',['Size',['../structNNet_1_1NActors_1_1TUnboundedVectorQueue.html#a378f1b5178b9a4b937006aebe9e0f56e',1,'NNet::NActors::TUnboundedVectorQueue::Size()'],['../classNNet_1_1TRunQueue.html#ab9fc3fa53729e51176489eb212304ee7',1,'NNet::TRunQueue::Size()']]],
   ['sleep_19',['Sleep',['../classNNet_1_1NActors_1_1TActorContext.html#a7053b669aaf407ff276c76795fd8fa4c',1,'NNet::NActors::TActorContext::Sleep(TTime until)'],['../classNNet_1_1NActors_1_1TActorContext.html#a2f552d11a54e8866e4892d6d3b70e24f',1,'NNet::NActors::TActorContext::Sleep(std::chrono::duration&lt; Rep, Period &gt; duration)'],['../classNNet_1_1NActors_1_1IActorRuntime.html#aa97921d35192633061d77c656f2c45f5',1,'NNet::NActors::IActorRuntime::Sleep(TTime until)'],['../classNNet_1_1NActors_1_1IActorRuntime.html#a68cff60b018d3b5a4ce520b7ebd17fb6',1,'NNet::NActors::IActorRuntime::Sleep(std::chrono::duration&lt; Rep, Period &gt; duration)'],['../classNNet_1_1TPollerBase.html#a9550c4ddfa4a29b3723ee00098617dc5',1,'NNet::TPollerBase::Sleep(TTime until)'],['../classNNet_1_1TPollerBase.html#af9264dcf4631dfa5d7a79148f36905d1',1,'NNet::TPollerBase::Sleep(std::chrono::duration&lt; Rep, Period &gt; duration)']]],
   ['sslsettlsexthostname_20',['SslSetTlsExtHostName',['../classNNet_1_1TSslSocket.html#a03021a7d4cb2eaa79aef72e2796ea755',1,'NNet::TSslSocket']]],
   ['start_21',['Start',['../classNNet_1_1TWebServer.html#a963c0a11af0386d47551dd32b37f877f',1,'NNet::TWebServer::Start()'],['../classNNet_1_1TLoopThread.html#ad89f65789f1f3891e41c1dffbc4b9068',1,'NNet::TLoopThread::Start()']]],
   ['startasync_22',['StartAsync',['../classNNet_1_1NActors_1_1TActorContext.html#ad59f29d6bb051f7c3046a531f3322b80',1,'NNet::NActors::TActorContext']]],
   ['startconnect_23',['StartConnect',['../classNNet_1_1NActors_1_1INode.html#ae3c9a882b75c96f9c2120937562f1ff8',1,'NNet::NActors::INode::StartConnect()'],['../classNNet_1_1NActors_1_1TNode.html#a53bb72c4da0f2cf18ac3f71efe745e2e',1,'NNet::NActors::TNode::StartConnect()'],['../classNNet_1_1NActors_1_1TThreadedNode.html#af2d45e9d6aa68f3195c4ac959e201950',1,'NNet::NActors::TThreadedNode::StartConnect()']]],
   ['statuscode_24',['StatusCode',['../classNNet_1_1TResponse.html#a6adf1cf0aa43abd97c929b8d00e090aa',1,'NNet::TResponse']]],
-  ['step_25',['Step',['../classNNet_1_1TLoop.html#ad528377d1b81c264334d7271953b6e2b',1,'NNet::TLoop']]],
-  ['stop_26',['Stop',['../classNNet_1_1TLoop.html#a3b3f1469844eaa90ad8d0326d361793b',1,'NNet::TLoop::Stop()'],['../classNNet_1_1TLoopThread.html#a152189afd32fd5ec3986370e14de09eb',1,'NNet::TLoopThread::Stop()']]],
-  ['submit_27',['Submit',['../classNNet_1_1TLoopThread.html#a3545008e2de9a1501b4dba75bb04a960',1,'NNet::TLoopThread']]],
-  ['supportsremotehup_28',['SupportsRemoteHup',['../classNNet_1_1TPollerBase.html#a837929433daf37451b00c6c6afe98c0e',1,'NNet::TPollerBase']]],
-  ['swap_29',['Swap',['../classNNet_1_1NActors_1_1TOutputBuffer.html#a3f40a6f6df53030507fd53ca7a85b710',1,'NNet::NActors::TOutputBuffer']]]
+  ['stealinto_25',['StealInto',['../classNNet_1_1TRunQueue.html#ae4ffac635701556af2773ef2b6b62f9f',1,'NNet::TRunQueue']]],
+  ['step_26',['Step',['../classNNet_1_1TLoop.html#ad528377d1b81c264334d7271953b6e2b',1,'NNet::TLoop']]],
+  ['stop_27',['Stop',['../classNNet_1_1TLoop.html#a3b3f1469844eaa90ad8d0326d361793b',1,'NNet::TLoop::Stop()'],['../classNNet_1_1TLoopThread.html#a152189afd32fd5ec3986370e14de09eb',1,'NNet::TLoopThread::Stop()']]],
+  ['submit_28',['Submit',['../classNNet_1_1TLoopThread.html#a3545008e2de9a1501b4dba75bb04a960',1,'NNet::TLoopThread']]],
+  ['supportsremotehup_29',['SupportsRemoteHup',['../classNNet_1_1TPollerBase.html#a837929433daf37451b00c6c6afe98c0e',1,'NNet::TPollerBase']]],
+  ['swap_30',['Swap',['../classNNet_1_1NActors_1_1TOutputBuffer.html#a3f40a6f6df53030507fd53ca7a85b710',1,'NNet::NActors::TOutputBuffer']]]
 ];
