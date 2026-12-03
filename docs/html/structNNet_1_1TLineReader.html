@@ -133,7 +133,7 @@ class NNet::TLineReader&lt; TSocket &gt;</div><p>Reads a complete line from a so
 <p>The maximum line size can be specified via the constructor (default is 4096 bytes); a chunk size (default to half of the maximum line size) is used when acquiring space from the splitter for new data. Each call to <a class="el" href="#ab67aad2e1bd4efa504ab0c4a3f7a4bec">Read()</a> returns a complete line (of type <code><a class="el" href="structNNet_1_1TLine.html" title="A line extracted from a circular read buffer, represented in up to two parts.">TLine</a></code>). A <code><a class="el" href="structNNet_1_1TLine.html" title="A line extracted from a circular read buffer, represented in up to two parts.">TLine</a></code> typically contains string views <code>Part1</code> and <code>Part2</code>, which together represent the line (useful when a line wraps around the circular buffer).</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname"><a class="el" href="classNNet_1_1TSocket.html" title="High-level asynchronous socket for network communication.">TSocket</a></td><td>The socket type used for reading. <a class="el" href="classNNet_1_1TSocket.html" title="High-level asynchronous socket for network communication.">TSocket</a> must provide a method: <span class="tt"><a class="el" href="structNNet_1_1TFuture.html" title="Owned coroutine handle that carries a result of type T.">TFuture&lt;ssize_t&gt;</a> ReadSome(void* buffer, size_t size)</span> that reads data asynchronously.</td></tr>
+    <tr><td class="paramname"><a class="el" href="classNNet_1_1TSocket.html" title="High-level asynchronous socket for network communication.">TSocket</a></td><td>The socket type used for reading. <a class="el" href="classNNet_1_1TSocket.html" title="High-level asynchronous socket for network communication.">TSocket</a> must provide a method: <span class="tt"><a class="el" href="structNNet_1_1TFuture.html">TFuture&lt;ssize_t&gt;</a> ReadSome(void* buffer, size_t size)</span> that reads data asynchronously.</td></tr>
   </table>
   </dd>
 </dl>
@@ -152,8 +152,8 @@ Example Usage</h3>
 <div class="line">    }</div>
 <div class="line">    <span class="keyword">co_return</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassNNet_1_1TSocket_html"><div class="ttname"><a href="classNNet_1_1TSocket.html">NNet::TSocket</a></div><div class="ttdoc">High-level asynchronous socket for network communication.</div><div class="ttdef"><b>Definition</b> socket.hpp:404</div></div>
-<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdoc">Owned coroutine handle that carries a result of type T.</div><div class="ttdef"><b>Definition</b> corochain.hpp:185</div></div>
+<div class="ttc" id="aclassNNet_1_1TSocket_html"><div class="ttname"><a href="classNNet_1_1TSocket.html">NNet::TSocket</a></div><div class="ttdoc">High-level asynchronous socket for network communication.</div><div class="ttdef"><b>Definition</b> socket.hpp:406</div></div>
+<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdef"><b>Definition</b> corochain.hpp:74</div></div>
 <div class="ttc" id="astructNNet_1_1TLineReader_html_a42714161f82dbc80770f6a1a0be610ea"><div class="ttname"><a href="#a42714161f82dbc80770f6a1a0be610ea">NNet::TLineReader::TLineReader</a></div><div class="ttdeci">TLineReader(TSocket &amp;socket, int maxLineSize=4096)</div><div class="ttdoc">Constructs a line reader with the given socket and maximum line size.</div><div class="ttdef"><b>Definition</b> sockutils.hpp:642</div></div>
 <div class="ttc" id="astructNNet_1_1TLine_html"><div class="ttname"><a href="structNNet_1_1TLine.html">NNet::TLine</a></div><div class="ttdoc">A line extracted from a circular read buffer, represented in up to two parts.</div><div class="ttdef"><b>Definition</b> sockutils.hpp:30</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -226,7 +226,7 @@ template&lt;typename <a class="el" href="classNNet_1_1TSocket.html">TSocket</a>&
 
 <p>Reads and returns the next complete line from the socket. </p>
 <p>This method repeatedly attempts to pop a complete line from the splitter. If no complete line is available, it acquires a chunk of the splitter’s internal buffer and reads data from the socket into that space. After committing the newly read data, it retries extracting a line. The method returns a <code><a class="el" href="structNNet_1_1TLine.html" title="A line extracted from a circular read buffer, represented in up to two parts.">TLine</a></code> (which may contain two parts, if the line wraps around the circular buffer).</p>
-<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structNNet_1_1TFuture.html" title="Owned coroutine handle that carries a result of type T.">TFuture&lt;TLine&gt;</a> that completes once a full line is available. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structNNet_1_1TFuture.html">TFuture&lt;TLine&gt;</a> that completes once a full line is available. </dd></dl>
 
 </div>
 </div>

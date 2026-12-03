@@ -118,8 +118,11 @@ $(function(){initNavTree('actor_8hpp.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;assert.h&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;new&gt;</code><br />
+<code>#include &lt;coroio/arena.hpp&gt;</code><br />
 <code>#include &lt;<a class="el" href="corochain_8hpp_source.html">coroio/corochain.hpp</a>&gt;</code><br />
 <code>#include &lt;coroio/notifier.hpp&gt;</code><br />
+<code>#include &lt;coroio/poller.hpp&gt;</code><br />
 <code>#include &quot;messages.hpp&quot;</code><br />
 <code>#include &quot;actorid.hpp&quot;</code><br />
 </div>
@@ -145,11 +148,23 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Template for type-safe behavior implementations.  <a href="classNNet_1_1NActors_1_1TBehavior.html#details">More...</a><br /></td></tr>
 <tr class="memitem:NNet_3A_3ANActors_3A_3AIBehaviorActor" id="r_NNet_3A_3ANActors_3A_3AIBehaviorActor"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1IBehaviorActor.html">NNet::NActors::IBehaviorActor</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actor that delegates message handling to a pluggable behavior.  <a href="classNNet_1_1NActors_1_1IBehaviorActor.html#details">More...</a><br /></td></tr>
+<tr class="memitem:NNet_3A_3ANActors_3A_3ATPoison" id="r_NNet_3A_3ANActors_3A_3ATPoison"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNNet_1_1NActors_1_1TPoison.html">NNet::NActors::TPoison</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">System message that terminates the receiving actor.  <a href="structNNet_1_1NActors_1_1TPoison.html#details">More...</a><br /></td></tr>
+<tr class="memitem:NNet_3A_3ANActors_3A_3ATAskState_3C_20T_20_3E" id="r_NNet_3A_3ANActors_3A_3ATAskState_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TAskState.html">NNet::NActors::TAskState&lt; T &gt;</a></td></tr>
+<tr class="memitem:NNet_3A_3ANActors_3A_3ATAsk_3C_20T_20_3E" id="r_NNet_3A_3ANActors_3A_3ATAsk_3C_20T_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TAsk.html">NNet::NActors::TAsk&lt; T &gt;</a></td></tr>
+<tr class="memitem:NNet_3A_3ANActors_3A_3AIActorRuntime" id="r_NNet_3A_3ANActors_3A_3AIActorRuntime"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1IActorRuntime.html">NNet::NActors::IActorRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a handler runs on: <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorSystem.html" title="Single-threaded actor runtime.">TActorSystem</a></span>, or one loop of an engine that has several.  <a href="classNNet_1_1NActors_1_1IActorRuntime.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:ad7f475989b52d3b1b3104c6a91d2b784" id="r_ad7f475989b52d3b1b3104c6a91d2b784"><td class="memItemLeft" align="right" valign="top"><a id="ad7f475989b52d3b1b3104c6a91d2b784" name="ad7f475989b52d3b1b3104c6a91d2b784"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>NNet::NActors::TEvent</b> = std::pair&lt;unsigned, TTime&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a3f494d2555ec5c5fb23e46cf4865f62f" id="r_a3f494d2555ec5c5fb23e46cf4865f62f"><td class="memItemLeft" align="right" valign="top"><a id="a3f494d2555ec5c5fb23e46cf4865f62f" name="a3f494d2555ec5c5fb23e46cf4865f62f"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><b>ESystemMessages</b> : TMessageId { <b>PoisonPill</b> = 1
+, <b>Filler</b> = FillerMessageId
+ }</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Actor system implementation with message passing and behavior support. </p>

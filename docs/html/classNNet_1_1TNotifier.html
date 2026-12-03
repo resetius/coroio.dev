@@ -153,7 +153,7 @@ class NNet::TNotifier&lt; TPoller &gt;</div><p>Thread-safe notification with a s
 <div class="line"> </div>
 <div class="line"><span class="comment">// Event-loop coroutine: wait, then drain available work.</span></div>
 <div class="line"><span class="keyword">co_await</span> notifier.Wait();</div>
-<div class="ttc" id="aclassNNet_1_1TNotifier_html_a41eb6ae4ea8a2d6a46d3b5bb780207fb"><div class="ttname"><a href="#a41eb6ae4ea8a2d6a46d3b5bb780207fb">NNet::TNotifier::TNotifier</a></div><div class="ttdeci">TNotifier(TPoller &amp;poller)</div><div class="ttdoc">Creates a notifier bound to the listener&#39;s event-loop poller.</div><div class="ttdef"><b>Definition</b> notifier.hpp:95</div></div>
+<div class="ttc" id="aclassNNet_1_1TNotifier_html_a41eb6ae4ea8a2d6a46d3b5bb780207fb"><div class="ttname"><a href="#a41eb6ae4ea8a2d6a46d3b5bb780207fb">NNet::TNotifier::TNotifier</a></div><div class="ttdeci">TNotifier(TPoller &amp;poller)</div><div class="ttdoc">Creates a notifier bound to the listener&#39;s event-loop poller.</div><div class="ttdef"><b>Definition</b> notifier.hpp:102</div></div>
 </div><!-- fragment --><p>Code that must not depend on the poller type holds an <a class="el" href="classNNet_1_1INotifier.html" title="Interface of a thread-safe notification with a single asynchronous listener.">INotifier</a>&amp;.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">

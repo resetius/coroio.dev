@@ -129,7 +129,7 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename <a class="el" href="classNNet_1_1TSocket.html">TSocket</a>&gt;<br />
 class NNet::TStructReader&lt; T, TSocket &gt;</div><p>A utility for reading a fixed-size structure of type <code class="param">T</code> from a socket-like object. </p>
-<p>This class expects the socket to provide a method <span class="tt"><a class="el" href="structNNet_1_1TFuture.html" title="Owned coroutine handle that carries a result of type T.">TFuture&lt;ssize_t&gt;</a> ReadSome(void* buffer, size_t size)</span>, which returns:</p><ul>
+<p>This class expects the socket to provide a method <span class="tt"><a class="el" href="structNNet_1_1TFuture.html">TFuture&lt;ssize_t&gt;</a> ReadSome(void* buffer, size_t size)</span>, which returns:</p><ul>
 <li>0 if the connection is closed,</li>
 <li>a positive number for the count of bytes successfully read,</li>
 <li>a negative number to indicate a recoverable read error (in which case a retry may be attempted).</li>
@@ -161,8 +161,8 @@ Example Usage</h3>
 <div class="line"> </div>
 <div class="line">    <span class="keyword">co_return</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassNNet_1_1TSocket_html"><div class="ttname"><a href="classNNet_1_1TSocket.html">NNet::TSocket</a></div><div class="ttdoc">High-level asynchronous socket for network communication.</div><div class="ttdef"><b>Definition</b> socket.hpp:404</div></div>
-<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdoc">Owned coroutine handle that carries a result of type T.</div><div class="ttdef"><b>Definition</b> corochain.hpp:185</div></div>
+<div class="ttc" id="aclassNNet_1_1TSocket_html"><div class="ttname"><a href="classNNet_1_1TSocket.html">NNet::TSocket</a></div><div class="ttdoc">High-level asynchronous socket for network communication.</div><div class="ttdef"><b>Definition</b> socket.hpp:406</div></div>
+<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdef"><b>Definition</b> corochain.hpp:74</div></div>
 <div class="ttc" id="astructNNet_1_1TStructReader_html"><div class="ttname"><a href="structNNet_1_1TStructReader.html">NNet::TStructReader</a></div><div class="ttdoc">A utility for reading a fixed-size structure of type T from a socket-like object.</div><div class="ttdef"><b>Definition</b> sockutils.hpp:343</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a01aed1fb8dc52c06e5177b13b02c0f3a" name="a01aed1fb8dc52c06e5177b13b02c0f3a"></a>
@@ -233,7 +233,7 @@ template&lt;typename T, typename <a class="el" href="classNNet_1_1TSocket.html">
 <li>Throws a <code>std::runtime_error</code> if the socket closes (returns 0) before the structure is fully read.</li>
 <li>Retries if <code>ReadSome()</code> returns a negative number (indicating a recoverable read error).</li>
 </ul>
-<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structNNet_1_1TFuture.html" title="Owned coroutine handle that carries a result of type T.">TFuture&lt;T&gt;</a> that completes once the entire structure is read.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structNNet_1_1TFuture.html">TFuture&lt;T&gt;</a> that completes once the entire structure is read.</dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>If the connection is closed before the structure is fully read. </td></tr>

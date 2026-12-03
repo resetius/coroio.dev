@@ -196,6 +196,7 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a0008a394cf1744e9369e60bcf75cdfc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the poll timeout based on scheduled timers.  <br /></td></tr>
 <tr class="memitem:ac423ea54d55740a4f901f0140cbfc47d" id="r_ac423ea54d55740a4f901f0140cbfc47d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TEvent.html">TEvent</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac423ea54d55740a4f901f0140cbfc47d">Resolve</a> (const <a class="el" href="structNNet_1_1TEvent.html">TEvent</a> &amp;change, const <a class="el" href="structNNet_1_1THandlePair.html">THandlePair</a> &amp;ev) const</td></tr>
 <tr class="memdesc:ac423ea54d55740a4f901f0140cbfc47d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves an element of Changes_ before the backend applies it.  <br /></td></tr>
+<tr class="memitem:aea2054a42cd2f4f2f2717656f637b5be" id="r_aea2054a42cd2f4f2f2717656f637b5be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea2054a42cd2f4f2f2717656f637b5be">ReadyAll</a> (int fd, const <a class="el" href="structNNet_1_1THandlePair.html">THandlePair</a> &amp;ev)</td></tr>
 <tr class="memitem:a4b9dbb4524e688ab7fbb2139a2cf39cb" id="r_a4b9dbb4524e688ab7fbb2139a2cf39cb"><td class="memItemLeft" align="right" valign="top"><a id="a4b9dbb4524e688ab7fbb2139a2cf39cb" name="a4b9dbb4524e688ab7fbb2139a2cf39cb"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>Reset</b> ()</td></tr>
 <tr class="memdesc:a4b9dbb4524e688ab7fbb2139a2cf39cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the lists of ready events and pending changes. <br /></td></tr>
@@ -570,6 +571,36 @@ timespec&#160;</td><td class="memItemRight" valign="bottom"><b>MaxDurationTs_</b
 
 <p>Processes scheduled timers. </p>
 <p>Resumes waiting coroutines for timers that have expired. The method tracks whether a timer was fired by comparing its ID to LastFiredTimer_. </p>
+
+</div>
+</div>
+<a id="aea2054a42cd2f4f2f2717656f637b5be" name="aea2054a42cd2f4f2f2717656f637b5be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea2054a42cd2f4f2f2717656f637b5be">&#9670;&#160;</a></span>ReadyAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NNet::TPollerBase::ReadyAll </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structNNet_1_1THandlePair.html">THandlePair</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ev</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Makes every waiter in <code class="param">ev</code> ready. For errors and hang-ups, often reported together: an error that wakes nobody would be reported again on every call. </p>
 
 </div>
 </div>
