@@ -1,7 +1,7 @@
 var searchData=
 [
   ['o_20networking_20library_0',['Asynchronous I/O &amp;amp; Networking Library',['../index.html',1,'']]],
-  ['offset_1',['Offset',['../classNNet_1_1NActors_1_1IOutputStream.html#ae1dedee05738ece6a0853f75e69b7be0',1,'NNet::NActors::IOutputStream::Offset()'],['../classNNet_1_1NActors_1_1TNode.html#a6a856cca6c60f6f0b304513e121128e5',1,'NNet::NActors::TNode::Offset()'],['../classNNet_1_1NActors_1_1TThreadedNode.html#a8e7694b969a56946595e4ac1e53fdcd3',1,'NNet::NActors::TThreadedNode::Offset()']]],
+  ['offset_1',['Offset',['../classNNet_1_1NActors_1_1IOutputStream.html#ae1dedee05738ece6a0853f75e69b7be0',1,'NNet::NActors::IOutputStream::Offset()'],['../classNNet_1_1NActors_1_1TNode.html#a6a856cca6c60f6f0b304513e121128e5',1,'NNet::NActors::TNode::Offset()'],['../classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html#af511b208067dd23ff916010309d4fe6b',1,'NNet::NActors::TPoolNode::TFrames::Offset()'],['../classNNet_1_1NActors_1_1TPoolNode.html#aca44d80824d8986627bf0ebeadef04a4',1,'NNet::NActors::TPoolNode::Offset()'],['../classNNet_1_1NActors_1_1TThreadedNode.html#a8e7694b969a56946595e4ac1e53fdcd3',1,'NNet::NActors::TThreadedNode::Offset()']]],
   ['operations_2',['Basic Queue Operations',['../queue_8hpp.html#basic_usage',1,'']]],
   ['operator_20bool_3',['operator bool',['../classNNet_1_1NActors_1_1TActorId.html#a75d2a79a94714fc7ac02090932612dcf',1,'NNet::NActors::TActorId']]],
   ['operator_3d_4',['operator=',['../classNNet_1_1NActors_1_1TOutputBuffer.html#a16d34f46c5113aa9e71d0774ab63fb94',1,'NNet::NActors::TOutputBuffer']]],
