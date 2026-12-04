@@ -9,7 +9,7 @@ var searchData=
   ['actor_20message_20queue_6',['Actor Message Queue',['../queue_8hpp.html#actor_usage',1,'']]],
   ['actor_2ehpp_7',['actor.hpp',['../actor_8hpp.html',1,'']]],
   ['actorid_8',['ActorId',['../classNNet_1_1NActors_1_1TActorId.html#abd85a1083ecc2ca5909c65b4e00407f5',1,'NNet::NActors::TActorId']]],
-  ['actorssize_9',['ActorsSize',['../classNNet_1_1NActors_1_1TActorSystem.html#a28d99e0af0266c1daee5ce3b520ed4a4',1,'NNet::NActors::TActorSystem']]],
+  ['actorssize_9',['ActorsSize',['../classNNet_1_1NActors_1_1TActorSystem.html#a28d99e0af0266c1daee5ce3b520ed4a4',1,'NNet::NActors::TActorSystem::ActorsSize()'],['../classNNet_1_1NActors_1_1TPoolActorSystem.html#abb5f9b4aa58470852cb7fe9397edb4bc',1,'NNet::NActors::TPoolActorSystem::ActorsSize()']]],
   ['addnode_10',['AddNode',['../classNNet_1_1NActors_1_1TActorSystem.html#afcf8f83d084552f44e4c05c6858fd656',1,'NNet::NActors::TActorSystem']]],
   ['addr_11',['Addr',['../classNNet_1_1TAddress.html#a570e6467fd514471994692466f3e4a1b',1,'NNet::TAddress']]],
   ['addread_12',['AddRead',['../classNNet_1_1TPollerBase.html#ab6a316e28273f1867347ccf08933f506',1,'NNet::TPollerBase']]],

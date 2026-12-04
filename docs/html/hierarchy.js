@@ -109,6 +109,7 @@ var hierarchy =
       [ "NNet::TSelect", "classNNet_1_1TSelect.html", null ],
       [ "NNet::TUring", "classNNet_1_1TUring.html", null ]
     ] ],
+    [ "NNet::NActors::TPoolActorSystem&lt; TPoller &gt;", "classNNet_1_1NActors_1_1TPoolActorSystem.html", null ],
     [ "NNet::TPromiseBase&lt; T &gt;", "structNNet_1_1TPromiseBase.html", [
       [ "NNet::TPromise< T >", "structNNet_1_1TPromise.html", null ]
     ] ],
@@ -126,6 +127,7 @@ var hierarchy =
       [ "NNet::NActors::has_data_members< T, typename >", "structNNet_1_1NActors_1_1has__data__members.html", null ],
       [ "NNet::NActors::is_local_message< T, std::void_t< typename T::LocalMessage > >", "structNNet_1_1NActors_1_1is__local__message_3_01T_00_01std_1_1void__t_3_01typename_01T_1_1LocalMessage_01_4_01_4.html", null ]
     ] ],
+    [ "NNet::TRunQueue", "classNNet_1_1TRunQueue.html", null ],
     [ "NNet::TSocketBase&lt; TSockOps &gt;", "classNNet_1_1TSocketBase.html", [
       [ "NNet::TSocket", "classNNet_1_1TSocket.html", [
         [ "NNet::TPollerDrivenSocket< TIOCp >", "classNNet_1_1TPollerDrivenSocket.html", null ],
