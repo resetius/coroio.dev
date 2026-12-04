@@ -47,8 +47,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "accept__errors_8hpp_source.html",
-"classNNet_1_1TPollerBase.html#a0572e77df07a824c0c4948fc548a7d4e",
-"queue_8hpp.html"
+"classNNet_1_1TPipe.html#a12ebaaf5e8688ecfc3ea0e9f5b7a1257",
+"index.html#example_sec"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

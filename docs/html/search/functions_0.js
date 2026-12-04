@@ -4,7 +4,7 @@ var searchData=
   ['accepthandshake_1',['AcceptHandshake',['../classNNet_1_1TSslSocket.html#af68106743408b767267c90a41c74fcc6',1,'NNet::TSslSocket']]],
   ['acquire_2',['Acquire',['../classNNet_1_1NActors_1_1IOutputStream.html#a854c4a4f5da48de1ff89a4117d77b525',1,'NNet::NActors::IOutputStream::Acquire()'],['../classNNet_1_1NActors_1_1TNode.html#a9f005c4a76d32696c9795586670c92f3',1,'NNet::NActors::TNode::Acquire()'],['../classNNet_1_1NActors_1_1TThreadedNode.html#accbac07d9f1394111cd679a28f46b581',1,'NNet::NActors::TThreadedNode::Acquire()'],['../structNNet_1_1TZeroCopyLineSplitter.html#ae046dcda237bb388211cc3227dfe1465',1,'NNet::TZeroCopyLineSplitter::Acquire()']]],
   ['actorid_3',['ActorId',['../classNNet_1_1NActors_1_1TActorId.html#abd85a1083ecc2ca5909c65b4e00407f5',1,'NNet::NActors::TActorId']]],
-  ['actorssize_4',['ActorsSize',['../classNNet_1_1NActors_1_1TActorSystem.html#a28d99e0af0266c1daee5ce3b520ed4a4',1,'NNet::NActors::TActorSystem']]],
+  ['actorssize_4',['ActorsSize',['../classNNet_1_1NActors_1_1TActorSystem.html#a28d99e0af0266c1daee5ce3b520ed4a4',1,'NNet::NActors::TActorSystem::ActorsSize()'],['../classNNet_1_1NActors_1_1TPoolActorSystem.html#abb5f9b4aa58470852cb7fe9397edb4bc',1,'NNet::NActors::TPoolActorSystem::ActorsSize()']]],
   ['addnode_5',['AddNode',['../classNNet_1_1NActors_1_1TActorSystem.html#afcf8f83d084552f44e4c05c6858fd656',1,'NNet::NActors::TActorSystem']]],
   ['addr_6',['Addr',['../classNNet_1_1TAddress.html#a570e6467fd514471994692466f3e4a1b',1,'NNet::TAddress']]],
   ['addread_7',['AddRead',['../classNNet_1_1TPollerBase.html#ab6a316e28273f1867347ccf08933f506',1,'NNet::TPollerBase']]],

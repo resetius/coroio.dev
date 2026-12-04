@@ -414,98 +414,97 @@ $(function(){initNavTree('threaded__node_8hpp_source.html','',''); });
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            WrittenBytes_ += Writing_-&gt;Size;</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            Recycle(std::move(Writing_));</div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="comment">// A write that does not block does not suspend: without this a busy producer</span></div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            <span class="comment">// would keep the loop from its other coroutines. Not Yield(): resumed from</span></div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            <span class="comment">// a timer, it is resumed again in the same pass, before the poller polls.</span></div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>            <span class="keywordflow">if</span> (WrittenBytes_ &gt;= MaxBytesBeforeYield) {</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>                WrittenBytes_ = 0;</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                <span class="keyword">co_await</span> Poller_.Sleep(std::chrono::nanoseconds(1));</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>            }</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        }</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    }</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="comment">// I/O side</span></div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    TFuture&lt;void&gt; Connect() {</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="comment">// Without aligned frames the new stream starts at 0 with no filler, as TNode does:</span></div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="comment">// the base moves to the first byte of the new stream. Once the bit is set the base</span></div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="comment">// stays, and the filler below gives the queued frames their old offsets.</span></div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        uint64_t state = AlignState_.load(std::memory_order_relaxed);</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keywordflow">while</span> (!(state &amp; AlignedBit) &amp;&amp; !AlignState_.compare_exchange_weak(state, SentBytes_ &lt;&lt; 1,</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>            std::memory_order_relaxed, std::memory_order_relaxed))</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        {</div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        }</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="keyword">const</span> uint64_t offset = (state &amp; AlignedBit) ? SentBytes_ - (state &gt;&gt; 1) : 0;</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Connecting to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        <span class="keywordflow">while</span> (!Connected_) {</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>            <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>                TAddress addr = <span class="keyword">co_await</span> HostPort_.Resolve(Resolver_);</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>                Socket_ = SocketFactory_(addr);</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>                <span class="comment">// Small messages (acks) must not wait for Nagle and delayed ACK.</span></div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>                Socket_.SetNoDelay();</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>                <span class="keyword">co_await</span> Socket_.Connect(addr);</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>                <span class="keywordtype">char</span> filler[MaxFillerSize];</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>                <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">size_t</span> size = WriteFiller(filler, offset)) {</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                    <span class="keyword">co_await</span> TByteWriter(Socket_).Write(filler, size);</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>                }</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                Connected_ = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>                std::cout &lt;&lt; <span class="stringliteral">&quot;Connected to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>            } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; ex) {</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;Error connecting to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>                Connected_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>            }</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>            <span class="keywordflow">if</span> (!Connected_) {</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>                <span class="keyword">co_await</span> Poller_.Sleep(std::chrono::milliseconds(1000));</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>            }</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        }</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    }</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span> </div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    TPoller&amp; Poller_;</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    TMessagesFactory&amp; Factory_;</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    TResolver&amp; Resolver_;</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    std::function&lt;TSocket(TAddress&amp;)&gt; SocketFactory_;</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    THostPort HostPort_;</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="comment">// Shared by the two sides</span></div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    TNotifier&lt;TPoller&gt; Notifier_;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <span class="comment">// Declared before every owner of a segment, so it outlives the segments</span></div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    std::atomic&lt;size_t&gt; Segments_ = 0;</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    TGrowMailbox&lt;std::unique_ptr&lt;TSegment&gt;&gt; Queue_;</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    TGrowMailbox&lt;std::unique_ptr&lt;TSegment&gt;&gt; Returned_;</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    std::atomic&lt;bool&gt; ConnectRequested_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="comment">// Segments in Returned_ and Spare_</span></div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    std::atomic&lt;size_t&gt; SpareCount_ = 0;</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keyword">mutable</span> std::atomic&lt;uint64_t&gt; AlignState_ = 0;</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="comment">// Producer side, under Lock_</span></div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    TLock Lock_;</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    std::unique_ptr&lt;TSegment&gt; Current_;</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="comment">// Taken from Returned_, newest last</span></div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    std::vector&lt;std::unique_ptr&lt;TSegment&gt;&gt; Spare_;</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    <span class="comment">// Bytes of the segments handed to the I/O side</span></div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    uint64_t SealedBytes_ = 0;</div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    <span class="keywordtype">bool</span> Active_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    <span class="comment">// Set by Offset(), with the base it took from AlignState_</span></div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="keyword">mutable</span> <span class="keywordtype">bool</span> WroteAligned_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    <span class="keyword">mutable</span> uint64_t Base_ = 0;</div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span> </div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <span class="comment">// I/O side</span></div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="keywordtype">bool</span> Connected_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    TSocket Socket_;</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    std::unique_ptr&lt;TSegment&gt; Writing_;</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    <span class="comment">// Bytes of the segments taken from Queue_, written or dropped: the count the producer</span></div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="comment">// side keeps in SealedBytes_, as the I/O side has seen it</span></div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    uint64_t SentBytes_ = 0;</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="comment">// Since the I/O coroutine last let the loop poll</span></div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    <span class="keywordtype">size_t</span> WrittenBytes_ = 0;</div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    TFuture&lt;void&gt; Server_;</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>};</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            <span class="comment">// would keep the loop from its other coroutines.</span></div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            <span class="keywordflow">if</span> (WrittenBytes_ &gt;= MaxBytesBeforeYield) {</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                WrittenBytes_ = 0;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>                <span class="keyword">co_await</span> Poller_.Yield();</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>            }</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        }</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    }</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="comment">// I/O side</span></div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    TFuture&lt;void&gt; Connect() {</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>        <span class="comment">// Without aligned frames the new stream starts at 0 with no filler, as TNode does:</span></div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="comment">// the base moves to the first byte of the new stream. Once the bit is set the base</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="comment">// stays, and the filler below gives the queued frames their old offsets.</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        uint64_t state = AlignState_.load(std::memory_order_relaxed);</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keywordflow">while</span> (!(state &amp; AlignedBit) &amp;&amp; !AlignState_.compare_exchange_weak(state, SentBytes_ &lt;&lt; 1,</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            std::memory_order_relaxed, std::memory_order_relaxed))</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        {</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <span class="keyword">const</span> uint64_t offset = (state &amp; AlignedBit) ? SentBytes_ - (state &gt;&gt; 1) : 0;</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Connecting to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        <span class="keywordflow">while</span> (!Connected_) {</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>            <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>                TAddress addr = <span class="keyword">co_await</span> HostPort_.Resolve(Resolver_);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>                Socket_ = SocketFactory_(addr);</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>                <span class="comment">// Small messages (acks) must not wait for Nagle and delayed ACK.</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>                Socket_.SetNoDelay();</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>                <span class="keyword">co_await</span> Socket_.Connect(addr);</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>                <span class="keywordtype">char</span> filler[MaxFillerSize];</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>                <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keywordtype">size_t</span> size = WriteFiller(filler, offset)) {</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>                    <span class="keyword">co_await</span> TByteWriter(Socket_).Write(filler, size);</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                }</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>                Connected_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                std::cout &lt;&lt; <span class="stringliteral">&quot;Connected to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>            } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; ex) {</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>                std::cerr &lt;&lt; <span class="stringliteral">&quot;Error connecting to &quot;</span> &lt;&lt; HostPort_.ToString() &lt;&lt; <span class="stringliteral">&quot;: &quot;</span> &lt;&lt; ex.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>                Connected_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>            }</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>            <span class="keywordflow">if</span> (!Connected_) {</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>                <span class="keyword">co_await</span> Poller_.Sleep(std::chrono::milliseconds(1000));</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>            }</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        }</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    }</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    TPoller&amp; Poller_;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    TMessagesFactory&amp; Factory_;</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    TResolver&amp; Resolver_;</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    std::function&lt;TSocket(TAddress&amp;)&gt; SocketFactory_;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    THostPort HostPort_;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span> </div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="comment">// Shared by the two sides</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    TNotifier&lt;TPoller&gt; Notifier_;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="comment">// Declared before every owner of a segment, so it outlives the segments</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    std::atomic&lt;size_t&gt; Segments_ = 0;</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    TGrowMailbox&lt;std::unique_ptr&lt;TSegment&gt;&gt; Queue_;</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    TGrowMailbox&lt;std::unique_ptr&lt;TSegment&gt;&gt; Returned_;</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    std::atomic&lt;bool&gt; ConnectRequested_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="comment">// Segments in Returned_ and Spare_</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    std::atomic&lt;size_t&gt; SpareCount_ = 0;</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keyword">mutable</span> std::atomic&lt;uint64_t&gt; AlignState_ = 0;</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span> </div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="comment">// Producer side, under Lock_</span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    TLock Lock_;</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    std::unique_ptr&lt;TSegment&gt; Current_;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="comment">// Taken from Returned_, newest last</span></div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    std::vector&lt;std::unique_ptr&lt;TSegment&gt;&gt; Spare_;</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="comment">// Bytes of the segments handed to the I/O side</span></div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    uint64_t SealedBytes_ = 0;</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    <span class="keywordtype">bool</span> Active_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    <span class="comment">// Set by Offset(), with the base it took from AlignState_</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    <span class="keyword">mutable</span> <span class="keywordtype">bool</span> WroteAligned_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="keyword">mutable</span> uint64_t Base_ = 0;</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    <span class="comment">// I/O side</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    <span class="keywordtype">bool</span> Connected_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    TSocket Socket_;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    std::unique_ptr&lt;TSegment&gt; Writing_;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    <span class="comment">// Bytes of the segments taken from Queue_, written or dropped: the count the producer</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    <span class="comment">// side keeps in SealedBytes_, as the I/O side has seen it</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    uint64_t SentBytes_ = 0;</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    <span class="comment">// Since the I/O coroutine last let the loop poll</span></div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="keywordtype">size_t</span> WrittenBytes_ = 0;</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    TFuture&lt;void&gt; Server_;</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>};</div>
 </div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span> </div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span><span class="preprocessor">#endif </span><span class="comment">// _WIN32</span></div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span> </div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>} <span class="comment">// namespace NActors</span></div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>} <span class="comment">// namespace NNet</span></div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span> </div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span><span class="preprocessor">#endif </span><span class="comment">// _WIN32</span></div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span> </div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>} <span class="comment">// namespace NActors</span></div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>} <span class="comment">// namespace NNet</span></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1INode_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1INode.html">NNet::NActors::INode</a></div><div class="ttdoc">Interface for a remote node connection in the actor transport layer.</div><div class="ttdef"><b>Definition</b> node.hpp:23</div></div>
-<div class="ttc" id="aclassNNet_1_1NActors_1_1TEnvelope_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TEnvelope.html">NNet::NActors::TEnvelope</a></div><div class="ttdoc">Message envelope containing routing and payload information.</div><div class="ttdef"><b>Definition</b> actor.hpp:125</div></div>
+<div class="ttc" id="aclassNNet_1_1NActors_1_1TEnvelope_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TEnvelope.html">NNet::NActors::TEnvelope</a></div><div class="ttdoc">Message envelope containing routing and payload information.</div><div class="ttdef"><b>Definition</b> actor.hpp:127</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1TMessagesFactory_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TMessagesFactory.html">NNet::NActors::TMessagesFactory</a></div><div class="ttdoc">Serializers and deserializers of message types, by message id.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:21</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1TMessagesFactory_html_a11bfb453e8587ed1ecfc1d695de99412"><div class="ttname"><a href="classNNet_1_1NActors_1_1TMessagesFactory.html#a11bfb453e8587ed1ecfc1d695de99412">NNet::NActors::TMessagesFactory::TPayloadWrite</a></div><div class="ttdeci">void(*)(const TBlob &amp;blob, std::span&lt; char &gt; out) noexcept TPayloadWrite</div><div class="ttdoc">Writes the payload of the object in a Near blob into out, which has its size.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:24</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1TThreadedNode_html_a04c5e67dfe0647c8c28b52d7b12a1dc2"><div class="ttname"><a href="classNNet_1_1NActors_1_1TThreadedNode.html#a04c5e67dfe0647c8c28b52d7b12a1dc2">NNet::NActors::TThreadedNode::Commit</a></div><div class="ttdeci">void Commit(size_t size) override</div><div class="ttdoc">Marks size previously acquired bytes as ready to send.</div><div class="ttdef"><b>Definition</b> threaded_node.hpp:188</div></div>
@@ -525,7 +524,7 @@ $(function(){initNavTree('threaded__node_8hpp_source.html','',''); });
 <div class="ttc" id="aclassNNet_1_1TResolver_html"><div class="ttname"><a href="classNNet_1_1TResolver.html">NNet::TResolver</a></div><div class="ttdoc">Async DNS resolver over UDP.</div><div class="ttdef"><b>Definition</b> resolver.hpp:115</div></div>
 <div class="ttc" id="astructNNet_1_1NActors_1_1TBlob_html"><div class="ttname"><a href="structNNet_1_1NActors_1_1TBlob.html">NNet::NActors::TBlob</a></div><div class="ttdoc">Opaque message payload with Near/Far duality.</div><div class="ttdef"><b>Definition</b> messages.hpp:101</div></div>
 <div class="ttc" id="astructNNet_1_1NActors_1_1TBlob_html_ac00fc5f82d12a4034d2f71b264b9a825aa535711d028372f87fdbce03cd43b25d"><div class="ttname"><a href="structNNet_1_1NActors_1_1TBlob.html#ac00fc5f82d12a4034d2f71b264b9a825aa535711d028372f87fdbce03cd43b25d">NNet::NActors::TBlob::PointerType::Near</a></div><div class="ttdeci">@ Near</div><div class="ttdoc">Live object pointer — valid only within the same process.</div><div class="ttdef"><b>Definition</b> messages.hpp:106</div></div>
-<div class="ttc" id="astructNNet_1_1NActors_1_1THeader_html"><div class="ttname"><a href="structNNet_1_1NActors_1_1THeader.html">NNet::NActors::THeader</a></div><div class="ttdoc">Wire header prepended to every remote actor message.</div><div class="ttdef"><b>Definition</b> actorid.hpp:103</div></div>
+<div class="ttc" id="astructNNet_1_1NActors_1_1THeader_html"><div class="ttname"><a href="structNNet_1_1NActors_1_1THeader.html">NNet::NActors::THeader</a></div><div class="ttdoc">Wire header prepended to every remote actor message.</div><div class="ttdef"><b>Definition</b> actorid.hpp:108</div></div>
 <div class="ttc" id="astructNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter_html"><div class="ttname"><a href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html">NNet::NActors::TMessagesFactory::TPayloadWriter</a></div><div class="ttdoc">The payload writer of a type, see RegisterPayloadWriter.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:27</div></div>
 <div class="ttc" id="astructNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter_html_a556d119bff60cb850f015ab257982527"><div class="ttname"><a href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html#a556d119bff60cb850f015ab257982527">NNet::NActors::TMessagesFactory::TPayloadWriter::Write</a></div><div class="ttdeci">TPayloadWrite Write</div><div class="ttdoc">SerializeTo of that object, which must not throw.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:31</div></div>
 <div class="ttc" id="astructNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter_html_ac9b253da76c8b4c658a78f80c75f1f4d"><div class="ttname"><a href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html#ac9b253da76c8b4c658a78f80c75f1f4d">NNet::NActors::TMessagesFactory::TPayloadWriter::Size</a></div><div class="ttdeci">uint32_t(* Size)(const TBlob &amp;blob)</div><div class="ttdoc">FarPayloadSize of the object in a Near blob; may throw.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:29</div></div>

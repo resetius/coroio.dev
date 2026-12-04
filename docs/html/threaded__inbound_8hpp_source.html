@@ -215,10 +215,10 @@ $(function(){initNavTree('threaded__inbound_8hpp_source.html','',''); });
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            }</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            Queued_.fetch_sub(batch-&gt;Bytes, std::memory_order_relaxed);</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            delivered += batch-&gt;Bytes;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="comment">// Not Yield(): resumed from a timer, it is resumed again in the same pass (issue 244)</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            <span class="keywordflow">if</span> (delivered &gt;= MaxBytesBeforeYield) {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                delivered = 0;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                <span class="keyword">co_await</span> System_.Sleep(std::chrono::nanoseconds(1));</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordflow">if</span> (delivered &gt;= MaxBytesBeforeYield) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                delivered = 0;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                <span class="comment">// The poller&#39;s Yield(): it lets the loop poll before this goes on</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                <span class="keyword">co_await</span> System_.Sleep(TTime{});</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            }</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        }</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
@@ -365,11 +365,11 @@ $(function(){initNavTree('threaded__inbound_8hpp_source.html','',''); });
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>                }</div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>                <span class="comment">// A read that does not block does not suspend: without this a busy peer</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>                <span class="comment">// would keep the loop from the other connections. Not Yield(), see TThreadedNode.</span></div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>                <span class="comment">// would keep the loop from the other connections.</span></div>
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>                bytesRead += size;</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>                <span class="keywordflow">if</span> (bytesRead &gt;= MaxBytesBeforeYield) {</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>                    bytesRead = 0;</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>                    <span class="keyword">co_await</span> Poller_.Sleep(std::chrono::nanoseconds(1));</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>                    <span class="keyword">co_await</span> Poller_.Yield();</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>                }</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>            }</div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
@@ -395,7 +395,7 @@ $(function(){initNavTree('threaded__inbound_8hpp_source.html','',''); });
 <div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>} <span class="comment">// namespace NActors</span></div>
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>} <span class="comment">// namespace NNet</span></div>
-<div class="ttc" id="aclassNNet_1_1NActors_1_1IActorRuntime_html_aa97921d35192633061d77c656f2c45f5"><div class="ttname"><a href="classNNet_1_1NActors_1_1IActorRuntime.html#aa97921d35192633061d77c656f2c45f5">NNet::NActors::IActorRuntime::Sleep</a></div><div class="ttdeci">auto Sleep(TTime until)</div><div class="ttdoc">Suspends the current coroutine until until. Delegates to the poller.</div><div class="ttdef"><b>Definition</b> actor.hpp:857</div></div>
+<div class="ttc" id="aclassNNet_1_1NActors_1_1IActorRuntime_html_aa97921d35192633061d77c656f2c45f5"><div class="ttname"><a href="classNNet_1_1NActors_1_1IActorRuntime.html#aa97921d35192633061d77c656f2c45f5">NNet::NActors::IActorRuntime::Sleep</a></div><div class="ttdeci">auto Sleep(TTime until)</div><div class="ttdoc">Suspends the current coroutine until until. Delegates to the poller.</div><div class="ttdef"><b>Definition</b> actor.hpp:883</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1IActorRuntime_html_ad840bcd202333d44df4745e30eca1f4a"><div class="ttname"><a href="classNNet_1_1NActors_1_1IActorRuntime.html#ad840bcd202333d44df4745e30eca1f4a">NNet::NActors::IActorRuntime::CreateNotifier</a></div><div class="ttdeci">std::unique_ptr&lt; INotifier &gt; CreateNotifier()</div><div class="ttdoc">Creates a notifier on the poller thread. The poller must outlive it.</div><div class="ttdef"><b>Definition</b> actor.cpp:28</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1TActorSystem_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TActorSystem.html">NNet::NActors::TActorSystem</a></div><div class="ttdoc">Single-threaded actor runtime.</div><div class="ttdef"><b>Definition</b> actorsystem.hpp:61</div></div>
 <div class="ttc" id="aclassNNet_1_1NActors_1_1TMessagesFactory_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TMessagesFactory.html">NNet::NActors::TMessagesFactory</a></div><div class="ttdoc">Serializers and deserializers of message types, by message id.</div><div class="ttdef"><b>Definition</b> messages_factory.hpp:21</div></div>

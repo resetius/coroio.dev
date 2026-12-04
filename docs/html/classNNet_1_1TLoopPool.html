@@ -120,11 +120,93 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TLoopPool</b> (int nthreads)</td></tr>
 <tr class="memitem:abdca8ac4009718c790b96b18ff35ad17" id="r_abdca8ac4009718c790b96b18ff35ad17"><td class="memItemLeft" align="right" valign="top"><a id="abdca8ac4009718c790b96b18ff35ad17" name="abdca8ac4009718c790b96b18ff35ad17"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TLoopPool</b> (const TLoopPool &amp;)=delete</td></tr>
+<tr class="memitem:a3aecf97f02ba0e727e8cc651ab30a473" id="r_a3aecf97f02ba0e727e8cc651ab30a473"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aecf97f02ba0e727e8cc651ab30a473">~TLoopPool</a> ()</td></tr>
 <tr class="memitem:ad6d44d4fcb04028e75d64d8d5d07b4df" id="r_ad6d44d4fcb04028e75d64d8d5d07b4df"><td class="memItemLeft" align="right" valign="top"><a id="ad6d44d4fcb04028e75d64d8d5d07b4df" name="ad6d44d4fcb04028e75d64d8d5d07b4df"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>Start</b> ()</td></tr>
+<tr class="memitem:a0134b097763d6601631575ec14c46ce0" id="r_a0134b097763d6601631575ec14c46ce0"><td class="memItemLeft" align="right" valign="top"><a id="a0134b097763d6601631575ec14c46ce0" name="a0134b097763d6601631575ec14c46ce0"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>Stop</b> ()</td></tr>
+<tr class="memdesc:a0134b097763d6601631575ec14c46ce0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks every loop to exit, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a152189afd32fd5ec3986370e14de09eb" title="Asks the loop to exit. Any thread, any number of times, while the TLoopThread is alive: not concurren...">TLoopThread::Stop()</a></span>. Any thread. <br /></td></tr>
+<tr class="memitem:acc4d2b97c063165e55765d5c782968fa" id="r_acc4d2b97c063165e55765d5c782968fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc4d2b97c063165e55765d5c782968fa">Join</a> ()</td></tr>
+<tr class="memdesc:acc4d2b97c063165e55765d5c782968fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for every loop thread, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a140df13062c31cf67482607b3b004283" title="Waits for the loop thread to exit. Owner thread only; does nothing if it is not running.">TLoopThread::Join()</a></span>. Owner thread only, not a loop of the pool.  <br /></td></tr>
+<tr class="memitem:a4ac0a5e12c0d6c52117b37870337692f" id="r_a4ac0a5e12c0d6c52117b37870337692f"><td class="memItemLeft" align="right" valign="top"><a id="a4ac0a5e12c0d6c52117b37870337692f" name="a4ac0a5e12c0d6c52117b37870337692f"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><b>Size</b> () const</td></tr>
+<tr class="memitem:a02b897f85a21c449d3c73ac9a5d01d06" id="r_a02b897f85a21c449d3c73ac9a5d01d06"><td class="memItemLeft" align="right" valign="top"><a id="a02b897f85a21c449d3c73ac9a5d01d06" name="a02b897f85a21c449d3c73ac9a5d01d06"></a>
+TPoller &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Poller</b> (size_t index)</td></tr>
+<tr class="memdesc:a02b897f85a21c449d3c73ac9a5d01d06"><td class="mdescLeft">&#160;</td><td class="mdescRight">The poller of loop <span class="tt">index</span>, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a87145f0b60975601afcaa3d0c5201e10" title="The poller of the loop. See the class description for which thread may use it.">TLoopThread::Poller()</a></span> for which thread may use it. <br /></td></tr>
 <tr class="memitem:a1308380f5f1891c237a4ae3225573939" id="r_a1308380f5f1891c237a4ae3225573939"><td class="memItemLeft" align="right" valign="top"><a id="a1308380f5f1891c237a4ae3225573939" name="a1308380f5f1891c237a4ae3225573939"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>Submit</b> (<a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void, <a class="el" href="structNNet_1_1TLazyDetachedPolicy.html">TLazyDetachedPolicy</a> &gt; &amp;&amp;task)</td></tr>
+<tr class="memitem:afdafb14a55fb04ec57af2a66193debca" id="r_afdafb14a55fb04ec57af2a66193debca"><td class="memItemLeft" align="right" valign="top"><a id="afdafb14a55fb04ec57af2a66193debca" name="afdafb14a55fb04ec57af2a66193debca"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>Submit</b> (size_t index, <a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void, <a class="el" href="structNNet_1_1TLazyDetachedPolicy.html">TLazyDetachedPolicy</a> &gt; &amp;&amp;task)</td></tr>
+<tr class="memdesc:afdafb14a55fb04ec57af2a66193debca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts <span class="tt">task</span> on loop <span class="tt">index</span>, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a3545008e2de9a1501b4dba75bb04a960" title="Starts task on the loop thread, with the poller of the loop as its TCurrentPoller....">TLoopThread::Submit()</a></span>. Any thread. <br /></td></tr>
+<tr class="memitem:a8711af84c74e51df64619a2fa43594af" id="r_a8711af84c74e51df64619a2fa43594af"><td class="memItemLeft" align="right" valign="top"><a id="a8711af84c74e51df64619a2fa43594af" name="a8711af84c74e51df64619a2fa43594af"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>Post</b> (size_t index, std::coroutine_handle&lt;&gt; handle)</td></tr>
+<tr class="memdesc:a8711af84c74e51df64619a2fa43594af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resumes <span class="tt">handle</span> on loop <span class="tt">index</span>, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a47c92e56022ec1680950d1f22e3ffe91" title="Resumes the suspended coroutine handle on the loop thread. Any thread.">TLoopThread::Post()</a></span>. Any thread. <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a3aecf97f02ba0e727e8cc651ab30a473" name="a3aecf97f02ba0e727e8cc651ab30a473"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3aecf97f02ba0e727e8cc651ab30a473">&#9670;&#160;</a></span>~TLoopPool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TPoller&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classNNet_1_1TLoopPool.html">NNet::TLoopPool</a>&lt; TPoller &gt;::~TLoopPool </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Stops every loop and joins them all before it destroys any: a loop may still reach another one. Exceptions of the loops are dropped, as by <span class="tt">~TLoopThread</span>. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="acc4d2b97c063165e55765d5c782968fa" name="acc4d2b97c063165e55765d5c782968fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc4d2b97c063165e55765d5c782968fa">&#9670;&#160;</a></span>Join()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename TPoller&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classNNet_1_1TLoopPool.html">NNet::TLoopPool</a>&lt; TPoller &gt;::Join </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Waits for every loop thread, see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a140df13062c31cf67482607b3b004283" title="Waits for the loop thread to exit. Owner thread only; does nothing if it is not running.">TLoopThread::Join()</a></span>. Owner thread only, not a loop of the pool. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">The</td><td>exception of the lowest-numbered loop that failed, after all loops are joined; the exceptions of the other loops are dropped. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>coroio/<a class="el" href="loop__pool_8hpp_source.html">loop_pool.hpp</a></li>
 </ul>
