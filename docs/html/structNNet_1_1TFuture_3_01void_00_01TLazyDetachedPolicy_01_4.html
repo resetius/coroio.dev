@@ -129,12 +129,39 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>THandle</b> = std::c
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a55e3e47b41dec8932c2f97f76ced7312" id="r_a55e3e47b41dec8932c2f97f76ced7312"><td class="memItemLeft" align="right" valign="top"><a id="a55e3e47b41dec8932c2f97f76ced7312" name="a55e3e47b41dec8932c2f97f76ced7312"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TFuture</b> (TFuture &amp;&amp;other) noexcept</td></tr>
-<tr class="memitem:a7802230f432ddde6b803d3a65c9770fb" id="r_a7802230f432ddde6b803d3a65c9770fb"><td class="memItemLeft" align="right" valign="top"><a id="a7802230f432ddde6b803d3a65c9770fb" name="a7802230f432ddde6b803d3a65c9770fb"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>Start</b> (void *poller) &amp;&amp;</td></tr>
+<tr class="memitem:a42edf162cf1693241d2d6d3b6e411324" id="r_a42edf162cf1693241d2d6d3b6e411324"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42edf162cf1693241d2d6d3b6e411324">Start</a> (<a class="el" href="classNNet_1_1TPollerBase.html">TPollerBase</a> *poller) &amp;&amp;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Owns a suspended task until Start() transfers ownership to the coroutine. After starting, the coroutine destroys its own frame on completion. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+<div class="textblock"><p>Owns a suspended task until <a class="el" href="#a42edf162cf1693241d2d6d3b6e411324">Start()</a> transfers ownership to the coroutine. After starting, the coroutine destroys its own frame on completion. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a42edf162cf1693241d2d6d3b6e411324" name="a42edf162cf1693241d2d6d3b6e411324"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42edf162cf1693241d2d6d3b6e411324">&#9670;&#160;</a></span>Start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structNNet_1_1TFuture.html">NNet::TFuture</a>&lt; void, <a class="el" href="structNNet_1_1TLazyDetachedPolicy.html">TLazyDetachedPolicy</a> &gt;::Start </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classNNet_1_1TPollerBase.html">TPollerBase</a> *</td>          <td class="paramname"><span class="paramname"><em>poller</em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Runs the task up to its first suspension on this thread, with <span class="tt">poller</span> (may be null) as its <span class="tt"><a class="el" href="structNNet_1_1TCurrentPoller.html">TCurrentPoller</a></span>.</p>
+<p>Call it on the thread that runs the loop of <span class="tt">poller</span>, and let the task end before that loop is destroyed: its exception goes to <span class="tt">poller</span> only on the thread of this call, by thread id. A task started before the loop's thread runs aborts if it throws after its first suspension, on the loop's thread (a throw before it happens inside this call and goes to <span class="tt">poller</span>), and one that ends on a new thread that got the id of a destroyed loop's thread would write into a freed poller. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>coroio/<a class="el" href="corochain_8hpp_source.html">corochain.hpp</a></li>
 </ul>
 </div><!-- contents -->
