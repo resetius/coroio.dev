@@ -774,109 +774,112 @@ $(function(){initNavTree('socket_8hpp_source.html','',''); });
 </div>
 <div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span> </div>
 <div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>    <span class="comment">// TODO: implement for TFileHandle</span></div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    <span class="keywordtype">void</span> Reassign(T* poller) {</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>        Poller_ = poller;</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>    }</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span> </div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>    T* Poller_;</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>};</div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    <span class="comment">// Valid only while the socket has no pending operations.</span></div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>    <span class="keywordtype">void</span> Reassign(T* poller) {</div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        <span class="comment">// The base keeps a poller of its own: Close() and the destructor queue the descriptor there</span></div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        TSocket::Reassign(poller);</div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        Poller_ = poller;</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>    }</div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span> </div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    T* Poller_;</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>};</div>
 </div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span></div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="foldopen" id="foldopen00936" data-start="{" data-end="};">
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html">  936</a></span><span class="keyword">class </span><a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">TPollerDrivenFileHandle</a>: <span class="keyword">public</span> <a class="code hl_function" href="classNNet_1_1TFileHandle.html#aaa8cd75cbb02faa92b9ffbbb7f7cbf39">TFileHandle</a></div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>{</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>    <span class="keyword">using </span>TPoller = T;</div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span></div>
-<div class="foldopen" id="foldopen00950" data-start="{" data-end="}">
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">  950</a></span>    <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">TPollerDrivenFileHandle</a>(<span class="keywordtype">int</span> fd, T&amp; poller)</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        : <a class="code hl_function" href="classNNet_1_1TFileHandle.html#aaa8cd75cbb02faa92b9ffbbb7f7cbf39">TFileHandle</a>(fd, poller)</div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        , Poller_(&amp;poller)</div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>    { }</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span></div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00939" data-start="{" data-end="};">
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html">  939</a></span><span class="keyword">class </span><a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">TPollerDrivenFileHandle</a>: <span class="keyword">public</span> <a class="code hl_function" href="classNNet_1_1TFileHandle.html#aaa8cd75cbb02faa92b9ffbbb7f7cbf39">TFileHandle</a></div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>{</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>    <span class="keyword">using </span>TPoller = T;</div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span></div>
+<div class="foldopen" id="foldopen00953" data-start="{" data-end="}">
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">  953</a></span>    <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">TPollerDrivenFileHandle</a>(<span class="keywordtype">int</span> fd, T&amp; poller)</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>        : <a class="code hl_function" href="classNNet_1_1TFileHandle.html#aaa8cd75cbb02faa92b9ffbbb7f7cbf39">TFileHandle</a>(fd, poller)</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>        , Poller_(&amp;poller)</div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>    { }</div>
 </div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span></div>
-<div class="foldopen" id="foldopen00965" data-start="{" data-end="}">
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">  965</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">ReadSome</a>(<span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>        <span class="keyword">struct </span>TAwaitable {</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>            ~TAwaitable() {</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>                <span class="keywordflow">if</span> (op.Handle) {</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>                    poller-&gt;Cancel(op);</div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>                }</div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>            }</div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span> </div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>            <span class="keywordtype">bool</span> await_ready()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>            <span class="keywordtype">void</span> await_suspend(std::coroutine_handle&lt;&gt; h) {</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>                op.Handle = h;</div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>                poller-&gt;Read(fd, buf, size, op);</div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>            }</div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span> </div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>            <span class="keyword">auto</span> await_resume() {</div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>                <span class="keywordflow">return</span> NDetail::CheckDrivenResult(op.Result);</div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>            }</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span> </div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>            T* poller;</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>            <span class="keywordtype">int</span> fd;</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span></div>
+<div class="foldopen" id="foldopen00968" data-start="{" data-end="}">
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">  968</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">ReadSome</a>(<span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>        <span class="keyword">struct </span>TAwaitable {</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>            ~TAwaitable() {</div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>                <span class="keywordflow">if</span> (op.Handle) {</div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>                    poller-&gt;Cancel(op);</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>                }</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>            }</div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span> </div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>            <span class="keywordtype">bool</span> await_ready()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>            <span class="keywordtype">void</span> await_suspend(std::coroutine_handle&lt;&gt; h) {</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>                op.Handle = h;</div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>                poller-&gt;Read(fd, buf, size, op);</div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>            }</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span> </div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>            <span class="keyword">auto</span> await_resume() {</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>                <span class="keywordflow">return</span> NDetail::CheckDrivenResult(op.Result);</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>            }</div>
 <div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span> </div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>            <span class="keywordtype">void</span>* buf;</div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>            <span class="keywordtype">size_t</span> size;</div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>            <span class="keyword">typename</span> T::TOperation op = {};</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>        };</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span> </div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        <span class="keywordflow">return</span> TAwaitable{Poller_, Fd_, buf, size};</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>    }</div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>            T* poller;</div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>            <span class="keywordtype">int</span> fd;</div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span> </div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>            <span class="keywordtype">void</span>* buf;</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>            <span class="keywordtype">size_t</span> size;</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>            <span class="keyword">typename</span> T::TOperation op = {};</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>        };</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span> </div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>        <span class="keywordflow">return</span> TAwaitable{Poller_, Fd_, buf, size};</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>    }</div>
 </div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span></div>
-<div class="foldopen" id="foldopen01004" data-start="{" data-end="}">
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0"> 1004</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">WriteSome</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>        <span class="keyword">struct </span>TAwaitable {</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>            ~TAwaitable() {</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>                <span class="keywordflow">if</span> (op.Handle) {</div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>                    poller-&gt;Cancel(op);</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>                }</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>            }</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span> </div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>            <span class="keywordtype">bool</span> await_ready()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>            <span class="keywordtype">void</span> await_suspend(std::coroutine_handle&lt;&gt; h) {</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>                op.Handle = h;</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>                poller-&gt;Write(fd, buf, size, op);</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>            }</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span> </div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>            <span class="keyword">auto</span> await_resume() {</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>                <span class="keywordflow">return</span> NDetail::CheckDrivenResult(op.Result);</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>            }</div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span> </div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>            T* poller;</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>            <span class="keywordtype">int</span> fd;</div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span></div>
+<div class="foldopen" id="foldopen01007" data-start="{" data-end="}">
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0"> 1007</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">WriteSome</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>        <span class="keyword">struct </span>TAwaitable {</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>            ~TAwaitable() {</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>                <span class="keywordflow">if</span> (op.Handle) {</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>                    poller-&gt;Cancel(op);</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>                }</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>            }</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span> </div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>            <span class="keywordtype">bool</span> await_ready()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>            <span class="keywordtype">void</span> await_suspend(std::coroutine_handle&lt;&gt; h) {</div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>                op.Handle = h;</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>                poller-&gt;Write(fd, buf, size, op);</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>            }</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span> </div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>            <span class="keyword">auto</span> await_resume() {</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>                <span class="keywordflow">return</span> NDetail::CheckDrivenResult(op.Result);</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>            }</div>
 <div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span> </div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>            <span class="keyword">const</span> <span class="keywordtype">void</span>* buf;</div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>            <span class="keywordtype">size_t</span> size;</div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>            <span class="keyword">typename</span> T::TOperation op = {};</div>
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>        };</div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span> </div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>        <span class="keywordflow">return</span> TAwaitable{Poller_, Fd_, buf, size};</div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>    }</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>            T* poller;</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>            <span class="keywordtype">int</span> fd;</div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span> </div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>            <span class="keyword">const</span> <span class="keywordtype">void</span>* buf;</div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>            <span class="keywordtype">size_t</span> size;</div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>            <span class="keyword">typename</span> T::TOperation op = {};</div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>        };</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span> </div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>        <span class="keywordflow">return</span> TAwaitable{Poller_, Fd_, buf, size};</div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>    }</div>
 </div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span></div>
-<div class="foldopen" id="foldopen01034" data-start="{" data-end="}">
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941"> 1034</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941">WriteSomeYield</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">WriteSome</a>(buf, size);</div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span>    }</div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span></div>
+<div class="foldopen" id="foldopen01037" data-start="{" data-end="}">
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941"> 1037</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941">WriteSomeYield</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">WriteSome</a>(buf, size);</div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>    }</div>
 </div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span></div>
-<div class="foldopen" id="foldopen01039" data-start="{" data-end="}">
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b"> 1039</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b">ReadSomeYield</a>(<span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">ReadSome</a>(buf, size);</div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>    }</div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span></div>
+<div class="foldopen" id="foldopen01042" data-start="{" data-end="}">
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"><a class="line" href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b"> 1042</a></span>    <span class="keyword">auto</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b">ReadSomeYield</a>(<span class="keywordtype">void</span>* buf, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">ReadSome</a>(buf, size);</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>    }</div>
 </div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span> </div>
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>    T* Poller_;</div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>};</div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span> </div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>    T* Poller_;</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>};</div>
 </div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span> </div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>} <span class="comment">// namespace NNet</span></div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span> </div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>} <span class="comment">// namespace NNet</span></div>
 <div class="ttc" id="aclassNNet_1_1TAddress_html"><div class="ttname"><a href="classNNet_1_1TAddress.html">NNet::TAddress</a></div><div class="ttdoc">A class representing an IPv4 or IPv6 address (with port).</div><div class="ttdef"><b>Definition</b> address.hpp:38</div></div>
 <div class="ttc" id="aclassNNet_1_1TFileHandle_html"><div class="ttname"><a href="classNNet_1_1TFileHandle.html">NNet::TFileHandle</a></div><div class="ttdoc">Asynchronous file handle that owns its file descriptor.</div><div class="ttdef"><b>Definition</b> socket.hpp:357</div></div>
 <div class="ttc" id="aclassNNet_1_1TFileHandle_html_aaa8cd75cbb02faa92b9ffbbb7f7cbf39"><div class="ttname"><a href="classNNet_1_1TFileHandle.html#aaa8cd75cbb02faa92b9ffbbb7f7cbf39">NNet::TFileHandle::TFileHandle</a></div><div class="ttdeci">TFileHandle(int fd, TPollerBase &amp;poller)</div><div class="ttdoc">Constructs a TFileHandle from an existing file descriptor.</div><div class="ttdef"><b>Definition</b> socket.hpp:365</div></div>
@@ -888,11 +891,11 @@ $(function(){initNavTree('socket_8hpp_source.html','',''); });
 <div class="ttc" id="aclassNNet_1_1TPollerBase_html_a9bbf27b42f97eded40eb715f56340025"><div class="ttname"><a href="classNNet_1_1TPollerBase.html#a9bbf27b42f97eded40eb715f56340025">NNet::TPollerBase::RemoveTimer</a></div><div class="ttdeci">bool RemoveTimer(unsigned timerId, TTime deadline)</div><div class="ttdoc">Removes or cancels a timer.</div><div class="ttdef"><b>Definition</b> poller.hpp:98</div></div>
 <div class="ttc" id="aclassNNet_1_1TPollerBase_html_aa07a131f7224e0c939e2df9b83982146"><div class="ttname"><a href="classNNet_1_1TPollerBase.html#aa07a131f7224e0c939e2df9b83982146">NNet::TPollerBase::RemoveEvent</a></div><div class="ttdeci">void RemoveEvent(int fd)</div><div class="ttdoc">Removes registered events for a specific file descriptor.</div><div class="ttdef"><b>Definition</b> poller.hpp:174</div></div>
 <div class="ttc" id="aclassNNet_1_1TPollerBase_html_ab6a316e28273f1867347ccf08933f506"><div class="ttname"><a href="classNNet_1_1TPollerBase.html#ab6a316e28273f1867347ccf08933f506">NNet::TPollerBase::AddRead</a></div><div class="ttdeci">void AddRead(int fd, THandle h)</div><div class="ttdoc">Registers a read interest on a file descriptor.</div><div class="ttdef"><b>Definition</b> poller.hpp:115</div></div>
-<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_a022cdb6423118ef922525fb4d7675941"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941">NNet::TPollerDrivenFileHandle::WriteSomeYield</a></div><div class="ttdeci">auto WriteSomeYield(const void *buf, size_t size)</div><div class="ttdoc">The WriteSomeYield and ReadSomeYield variants behave similarly to WriteSome/ReadSome.</div><div class="ttdef"><b>Definition</b> socket.hpp:1034</div></div>
-<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_a858b13c72857b0ffa00cc8ccc5822a8b"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b">NNet::TPollerDrivenFileHandle::ReadSomeYield</a></div><div class="ttdeci">auto ReadSomeYield(void *buf, size_t size)</div><div class="ttdoc">The WriteSomeYield and ReadSomeYield variants behave similarly to WriteSome/ReadSome.</div><div class="ttdef"><b>Definition</b> socket.hpp:1039</div></div>
-<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_aaa703074ba9ffb7f79a3d7985d8be5a0"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">NNet::TPollerDrivenFileHandle::WriteSome</a></div><div class="ttdeci">auto WriteSome(const void *buf, size_t size)</div><div class="ttdoc">Asynchronously writes data from the provided buffer to the file.</div><div class="ttdef"><b>Definition</b> socket.hpp:1004</div></div>
-<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_ac0f71c0de9aa6f3102991bef0cb04589"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">NNet::TPollerDrivenFileHandle::TPollerDrivenFileHandle</a></div><div class="ttdeci">TPollerDrivenFileHandle(int fd, T &amp;poller)</div><div class="ttdoc">Constructs a TPollerDrivenFileHandle from an existing file descriptor.</div><div class="ttdef"><b>Definition</b> socket.hpp:950</div></div>
-<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_afb8999e1e3e4035424f753ec8f34e2f5"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">NNet::TPollerDrivenFileHandle::ReadSome</a></div><div class="ttdeci">auto ReadSome(void *buf, size_t size)</div><div class="ttdoc">Asynchronously reads data from the file into the provided buffer.</div><div class="ttdef"><b>Definition</b> socket.hpp:965</div></div>
+<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_a022cdb6423118ef922525fb4d7675941"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#a022cdb6423118ef922525fb4d7675941">NNet::TPollerDrivenFileHandle::WriteSomeYield</a></div><div class="ttdeci">auto WriteSomeYield(const void *buf, size_t size)</div><div class="ttdoc">The WriteSomeYield and ReadSomeYield variants behave similarly to WriteSome/ReadSome.</div><div class="ttdef"><b>Definition</b> socket.hpp:1037</div></div>
+<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_a858b13c72857b0ffa00cc8ccc5822a8b"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#a858b13c72857b0ffa00cc8ccc5822a8b">NNet::TPollerDrivenFileHandle::ReadSomeYield</a></div><div class="ttdeci">auto ReadSomeYield(void *buf, size_t size)</div><div class="ttdoc">The WriteSomeYield and ReadSomeYield variants behave similarly to WriteSome/ReadSome.</div><div class="ttdef"><b>Definition</b> socket.hpp:1042</div></div>
+<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_aaa703074ba9ffb7f79a3d7985d8be5a0"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#aaa703074ba9ffb7f79a3d7985d8be5a0">NNet::TPollerDrivenFileHandle::WriteSome</a></div><div class="ttdeci">auto WriteSome(const void *buf, size_t size)</div><div class="ttdoc">Asynchronously writes data from the provided buffer to the file.</div><div class="ttdef"><b>Definition</b> socket.hpp:1007</div></div>
+<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_ac0f71c0de9aa6f3102991bef0cb04589"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#ac0f71c0de9aa6f3102991bef0cb04589">NNet::TPollerDrivenFileHandle::TPollerDrivenFileHandle</a></div><div class="ttdeci">TPollerDrivenFileHandle(int fd, T &amp;poller)</div><div class="ttdoc">Constructs a TPollerDrivenFileHandle from an existing file descriptor.</div><div class="ttdef"><b>Definition</b> socket.hpp:953</div></div>
+<div class="ttc" id="aclassNNet_1_1TPollerDrivenFileHandle_html_afb8999e1e3e4035424f753ec8f34e2f5"><div class="ttname"><a href="classNNet_1_1TPollerDrivenFileHandle.html#afb8999e1e3e4035424f753ec8f34e2f5">NNet::TPollerDrivenFileHandle::ReadSome</a></div><div class="ttdeci">auto ReadSome(void *buf, size_t size)</div><div class="ttdoc">Asynchronously reads data from the file into the provided buffer.</div><div class="ttdef"><b>Definition</b> socket.hpp:968</div></div>
 <div class="ttc" id="aclassNNet_1_1TPollerDrivenSocket_html"><div class="ttname"><a href="classNNet_1_1TPollerDrivenSocket.html">NNet::TPollerDrivenSocket</a></div><div class="ttdoc">Socket type driven by the poller&#39;s implementation.</div><div class="ttdef"><b>Definition</b> socket.hpp:665</div></div>
 <div class="ttc" id="aclassNNet_1_1TPollerDrivenSocket_html_a13234cbf31ccedc893f1ede72f467b59"><div class="ttname"><a href="classNNet_1_1TPollerDrivenSocket.html#a13234cbf31ccedc893f1ede72f467b59">NNet::TPollerDrivenSocket::Connect</a></div><div class="ttdeci">TFuture&lt; void &gt; Connect(const TAddress &amp;addr, TTime deadline=TTime::max())</div><div class="ttdoc">Asynchronously connects to the specified address with an optional deadline.</div><div class="ttdef"><b>Definition</b> socket.hpp:771</div></div>
 <div class="ttc" id="aclassNNet_1_1TPollerDrivenSocket_html_a4d280fd66adab8936e7b917d88bedf37"><div class="ttname"><a href="classNNet_1_1TPollerDrivenSocket.html#a4d280fd66adab8936e7b917d88bedf37">NNet::TPollerDrivenSocket::ReadSomeYield</a></div><div class="ttdeci">auto ReadSomeYield(void *buf, size_t size)</div><div class="ttdoc">The WriteSomeYield and ReadSomeYield variants behave similarly to WriteSome/ReadSome.</div><div class="ttdef"><b>Definition</b> socket.hpp:902</div></div>
