@@ -32,6 +32,7 @@ var classNNet_1_1TPollerBase =
     [ "MaxDuration_", "classNNet_1_1TPollerBase.html#a1984b2e5e91c537e4938a9900bed294d", null ],
     [ "MaxDurationTs_", "classNNet_1_1TPollerBase.html#a98e530e56732cf5bd44cee9bcb560e1f", null ],
     [ "MaxFd_", "classNNet_1_1TPollerBase.html#a89d1a51b43037fd32359536167119b95", null ],
+    [ "NewTimers_", "classNNet_1_1TPollerBase.html#abf987a7b0ccd16e80c50f91184937c95", null ],
     [ "ReadyEvents_", "classNNet_1_1TPollerBase.html#a879f1f18716aa8dcc4acdf3a2091b6d2", null ],
     [ "SupportsRemoteHup_", "classNNet_1_1TPollerBase.html#a533c97345e99b482d0cda62bfb68692c", null ],
     [ "TimerId_", "classNNet_1_1TPollerBase.html#ae087572babbd8152aa25a6ac385a9c02", null ],
