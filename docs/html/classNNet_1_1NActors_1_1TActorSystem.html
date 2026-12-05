@@ -186,11 +186,11 @@ std::unique_ptr&lt; <a class="el" href="classNNet_1_1INotifier.html">INotifier</
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:acd7a5e5388d53a363ded4d2917d283bc" id="r_acd7a5e5388d53a363ded4d2917d283bc"><td class="memItemLeft" align="right" valign="top"><a id="acd7a5e5388d53a363ded4d2917d283bc" name="acd7a5e5388d53a363ded4d2917d283bc"></a>
-static constexpr TLocalActorId&#160;</td><td class="memItemRight" valign="bottom"><b>FirstDynamicActorId</b> = 128</td></tr>
-<tr class="memdesc:acd7a5e5388d53a363ded4d2917d283bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local ids in [1, FirstDynamicActorId) are reserved for well-known actors. <br /></td></tr>
+static constexpr TLocalActorId&#160;</td><td class="memItemRight" valign="bottom"><b>FirstDynamicActorId</b> = NActors::FirstDynamicActorId</td></tr>
+<tr class="memdesc:acd7a5e5388d53a363ded4d2917d283bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt">NActors::FirstDynamicActorId</span>. <br /></td></tr>
 <tr class="memitem:a40a02574ee2352218d07322923a93fa0" id="r_a40a02574ee2352218d07322923a93fa0"><td class="memItemLeft" align="right" valign="top"><a id="a40a02574ee2352218d07322923a93fa0" name="a40a02574ee2352218d07322923a93fa0"></a>
-static constexpr TCookie&#160;</td><td class="memItemRight" valign="bottom"><b>WellKnownCookie</b> = 0</td></tr>
-<tr class="memdesc:a40a02574ee2352218d07322923a93fa0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed cookie of well-known actors, so any node can build their <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorId.html" title="Globally unique identifier for actors across a distributed system.">TActorId</a></span>. <br /></td></tr>
+static constexpr TCookie&#160;</td><td class="memItemRight" valign="bottom"><b>WellKnownCookie</b> = NActors::WellKnownCookie</td></tr>
+<tr class="memdesc:a40a02574ee2352218d07322923a93fa0"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt">NActors::WellKnownCookie</span>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -221,7 +221,7 @@ TNodeId&#160;</td><td class="memItemRight" valign="bottom"><b>NodeId_</b></td></
 <div class="line">sys.AddNode(2, std::make_unique&lt;<a class="code hl_class" href="classNNet_1_1NActors_1_1TNode.html">TNode&lt;TDefaultPoller&gt;</a>&gt;(loop.<a class="code hl_function" href="classNNet_1_1TLoop.html#a70077ce7da8cc7d14c5b44a8e50a9a0c">Poller</a>(), <a class="code hl_class" href="classNNet_1_1TAddress.html">TAddress</a>{<span class="stringliteral">&quot;::&quot;</span>, 9002}));</div>
 <div class="line">sys.Serve(std::move(listeningSocket));  <span class="comment">// inbound + outbound coroutines</span></div>
 <div class="line">loop.<a class="code hl_function" href="classNNet_1_1TLoop.html#af3ab33e9a2fc311254a15935861990dc">Loop</a>();</div>
-<div class="ttc" id="aclassNNet_1_1NActors_1_1TNode_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a></div><div class="ttdoc">Concrete INode implementation for a single remote actor-system endpoint.</div><div class="ttdef"><b>Definition</b> node.hpp:46</div></div>
+<div class="ttc" id="aclassNNet_1_1NActors_1_1TNode_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a></div><div class="ttdoc">Concrete INode implementation for a single remote actor-system endpoint.</div><div class="ttdef"><b>Definition</b> node.hpp:195</div></div>
 <div class="ttc" id="aclassNNet_1_1TAddress_html"><div class="ttname"><a href="classNNet_1_1TAddress.html">NNet::TAddress</a></div><div class="ttdoc">A class representing an IPv4 or IPv6 address (with port).</div><div class="ttdef"><b>Definition</b> address.hpp:38</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a33b5a29b5e42ff11a8b58adcc9ed0870" name="a33b5a29b5e42ff11a8b58adcc9ed0870"></a>
@@ -391,7 +391,7 @@ TNodeId&#160;</td><td class="memItemRight" valign="bottom"><b>NodeId_</b></td></
 </div><div class="memdoc">
 
 <p>Registers an actor under a fixed local id in [1, FirstDynamicActorId). </p>
-<p>The resulting id is <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorId.html" title="Globally unique identifier for actors across a distributed system.">TActorId</a>{nodeId, id, <a class="el" href="#a40a02574ee2352218d07322923a93fa0" title="Fixed cookie of well-known actors, so any node can build their TActorId.">WellKnownCookie</a>}</span>, so other nodes can address the actor without any discovery. The id must be free. </p>
+<p>The resulting id is <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorId.html" title="Globally unique identifier for actors across a distributed system.">TActorId</a>{nodeId, id, <a class="el" href="#a40a02574ee2352218d07322923a93fa0" title="See NActors::WellKnownCookie.">WellKnownCookie</a>}</span>, so other nodes can address the actor without any discovery. The id must be free. </p>
 
 </div>
 </div>
