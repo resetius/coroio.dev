@@ -231,6 +231,9 @@ unsigned&#160;</td><td class="memItemRight" valign="bottom"><b>TimerId_</b> = 0<
 <tr class="memitem:a97bb349d12b646020bc2584bc1251627" id="r_a97bb349d12b646020bc2584bc1251627"><td class="memItemLeft" align="right" valign="top"><a id="a97bb349d12b646020bc2584bc1251627" name="a97bb349d12b646020bc2584bc1251627"></a>
 std::priority_queue&lt; <a class="el" href="structNNet_1_1TTimer.html">TTimer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>Timers_</b></td></tr>
 <tr class="memdesc:a97bb349d12b646020bc2584bc1251627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Priority queue for scheduled timers. <br /></td></tr>
+<tr class="memitem:abf987a7b0ccd16e80c50f91184937c95" id="r_abf987a7b0ccd16e80c50f91184937c95"><td class="memItemLeft" align="right" valign="top"><a id="abf987a7b0ccd16e80c50f91184937c95" name="abf987a7b0ccd16e80c50f91184937c95"></a>
+std::vector&lt; <a class="el" href="structNNet_1_1TTimer.html">TTimer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>NewTimers_</b></td></tr>
+<tr class="memdesc:abf987a7b0ccd16e80c50f91184937c95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Due timers added during <a class="el" href="#a5552a86441c63d811e6a0d6039d391bd" title="Processes scheduled timers.">ProcessTimers()</a>, put back at its end. <br /></td></tr>
 <tr class="memitem:aba0ad77d59297e66413565ca9b71cd33" id="r_aba0ad77d59297e66413565ca9b71cd33"><td class="memItemLeft" align="right" valign="top"><a id="aba0ad77d59297e66413565ca9b71cd33" name="aba0ad77d59297e66413565ca9b71cd33"></a>
 TTime&#160;</td><td class="memItemRight" valign="bottom"><b>LastTimersProcessTime_</b></td></tr>
 <tr class="memdesc:aba0ad77d59297e66413565ca9b71cd33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last time timers were processed. <br /></td></tr>
@@ -570,7 +573,7 @@ timespec&#160;</td><td class="memItemRight" valign="bottom"><b>MaxDurationTs_</b
 </div><div class="memdoc">
 
 <p>Processes scheduled timers. </p>
-<p>Resumes waiting coroutines for timers that have expired. The method tracks whether a timer was fired by comparing its ID to LastFiredTimer_. </p>
+<p>Resumes waiting coroutines for timers that have expired. A timer added during the call waits for the next call even if it is due: a coroutine that yields in a loop would keep the poller from polling otherwise (issue #244). The method tracks whether a timer was fired by comparing its ID to LastFiredTimer_. </p>
 
 </div>
 </div>
@@ -1011,7 +1014,7 @@ template&lt;typename Rep, typename Period&gt; </div>
 </div><div class="memdoc">
 
 <p>Suspends the coroutine until the next event-loop iteration. </p>
-<p>Equivalent to <span class="tt"><a class="el" href="#a9550c4ddfa4a29b3723ee00098617dc5" title="Suspends execution until the specified time.">Sleep</a>(TTime{})</span>, which fires immediately on the next <span class="tt"><a class="el" href="#a5552a86441c63d811e6a0d6039d391bd" title="Processes scheduled timers.">ProcessTimers()</a></span> call. Use when you want to give other coroutines a chance to run before continuing.</p>
+<p>Equivalent to <span class="tt"><a class="el" href="#a9550c4ddfa4a29b3723ee00098617dc5" title="Suspends execution until the specified time.">Sleep</a>(TTime{})</span>, which fires on the next <span class="tt"><a class="el" href="#a5552a86441c63d811e6a0d6039d391bd" title="Processes scheduled timers.">ProcessTimers()</a></span> call, that is after the poller has polled once more, without blocking: a timer added while the timers run waits for the next round. Use it to let the sockets, the timers and the other coroutines of the loop run before continuing.</p>
 <dl class="section return"><dt>Returns</dt><dd>An awaitable that resumes on the next loop tick. </dd></dl>
 
 </div>
