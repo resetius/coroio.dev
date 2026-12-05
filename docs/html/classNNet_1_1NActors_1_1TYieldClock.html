@@ -21,7 +21,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>COROIO: Member List</title>
+<title>COROIO: NNet::NActors::TYieldClock Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -84,7 +84,7 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classNNet_1_1NActors_1_1TThreadedInbound.html','',''); });
+$(function(){initNavTree('classNNet_1_1NActors_1_1TYieldClock.html','','classNNet_1_1NActors_1_1TYieldClock-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -110,25 +110,44 @@ $(function(){initNavTree('classNNet_1_1NActors_1_1TThreadedInbound.html','','');
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt; Member List</div></div>
+  <div class="headertitle"><div class="title">NNet::NActors::TYieldClock Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a>, including all inherited members.</p>
-<table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html#a0059af13e30f480d067916d35343834f">Connections</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(const TThreadedInbound &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TSocket</b> typedef (defined in <a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html#afe0ee027e772c6a5fd220a01e7b748b1">TThreadedInbound</a>(TPoller &amp;poller, TSocket listener, TNodeId nodeId, TDelivery &amp;delivery, std::function&lt; void(const std::string &amp;)&gt; logger={})</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html#aa16c1c1522c2f260eb1abf9a020b92d5">TThreadedInbound</a>(TPoller &amp;poller, TSocket listener, TNodeId nodeId, TDelivery &amp;delivery, const TMessagesFactory &amp;factory, std::function&lt; void(const std::string &amp;)&gt; logger={})</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>TThreadedInbound</b>(const TThreadedInbound &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html#a5d56aac44f8121eebf1f3cadd7ee92a4">~TThreadedInbound</a>()</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html">NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-</table></div><!-- contents -->
+<p>When a coroutine whose reads or writes do not block lets its loop poll: after 1 ms of work.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="node_8hpp_source.html">node.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acfa2e63c6e2f7d4659883260bc7d4857" id="r_acfa2e63c6e2f7d4659883260bc7d4857"><td class="memItemLeft" align="right" valign="top"><a id="acfa2e63c6e2f7d4659883260bc7d4857" name="acfa2e63c6e2f7d4659883260bc7d4857"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>Due</b> () const</td></tr>
+<tr class="memdesc:acfa2e63c6e2f7d4659883260bc7d4857"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once 1 ms has passed since the last <span class="tt"><a class="el" href="#aa33c4400efad63de5b9392a1ef22dd40" title="After a turn of the poller: a Yield(), or a wait of the coroutine.">Restart</a></span>. <br /></td></tr>
+<tr class="memitem:aa33c4400efad63de5b9392a1ef22dd40" id="r_aa33c4400efad63de5b9392a1ef22dd40"><td class="memItemLeft" align="right" valign="top"><a id="aa33c4400efad63de5b9392a1ef22dd40" name="aa33c4400efad63de5b9392a1ef22dd40"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>Restart</b> ()</td></tr>
+<tr class="memdesc:aa33c4400efad63de5b9392a1ef22dd40"><td class="mdescLeft">&#160;</td><td class="mdescRight">After a turn of the poller: a <span class="tt">Yield()</span>, or a wait of the coroutine. <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>When a coroutine whose reads or writes do not block lets its loop poll: after 1 ms of work. </p>
+<p>Such a coroutine does not suspend, and the other coroutines of its loop would wait for it. A poll round costs ~12 us on the Mac (kevent), so about 1%. A count of bytes does not bound the time: 2 MiB of 24-byte frames at 3.2M msg/s went 27 ms without a poll, and 256 KiB frames lost 8%. </p>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
+<li>coroio/actors/<a class="el" href="node_8hpp_source.html">node.hpp</a></li>
+</ul>
+</div><!-- contents -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><b>NNet</b></li><li class="navelem"><b>NActors</b></li><li class="navelem"><a href="classNNet_1_1NActors_1_1TYieldClock.html">TYieldClock</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

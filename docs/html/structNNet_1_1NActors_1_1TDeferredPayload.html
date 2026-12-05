@@ -21,7 +21,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>COROIO: NNet::NActors::TNullLock Struct Reference</title>
+<title>COROIO: NNet::NActors::TDeferredPayload Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -84,7 +84,7 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structNNet_1_1NActors_1_1TNullLock.html','','structNNet_1_1NActors_1_1TNullLock-members'); });
+$(function(){initNavTree('structNNet_1_1NActors_1_1TDeferredPayload.html','','structNNet_1_1NActors_1_1TDeferredPayload-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -110,26 +110,27 @@ $(function(){initNavTree('structNNet_1_1NActors_1_1TNullLock.html','','structNNe
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">NNet::NActors::TNullLock Struct Reference</div></div>
+  <div class="headertitle"><div class="title">NNet::NActors::TDeferredPayload Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Producer lock of <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread.">TThreadedNode</a></span> for a single producer thread: locks nothing.  
- <a href="#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="threaded__node_8hpp_source.html">threaded_node.hpp</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="node_8hpp_source.html">node.hpp</a>&gt;</code></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a17ba75d5d990f2cdb3675709ea4903e7" id="r_a17ba75d5d990f2cdb3675709ea4903e7"><td class="memItemLeft" align="right" valign="top"><a id="a17ba75d5d990f2cdb3675709ea4903e7" name="a17ba75d5d990f2cdb3675709ea4903e7"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>lock</b> ()</td></tr>
-<tr class="memitem:a9346a08612ccae7e59b7f57e07a55520" id="r_a9346a08612ccae7e59b7f57e07a55520"><td class="memItemLeft" align="right" valign="top"><a id="a9346a08612ccae7e59b7f57e07a55520" name="a9346a08612ccae7e59b7f57e07a55520"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>unlock</b> ()</td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abd56ee89581b4375ec211403d963914c" id="r_abd56ee89581b4375ec211403d963914c"><td class="memItemLeft" align="right" valign="top"><a id="abd56ee89581b4375ec211403d963914c" name="abd56ee89581b4375ec211403d963914c"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><b>Offset</b> = 0</td></tr>
+<tr class="memitem:ab5f26c843bb604f4287d7f8374accd82" id="r_ab5f26c843bb604f4287d7f8374accd82"><td class="memItemLeft" align="right" valign="top"><a id="ab5f26c843bb604f4287d7f8374accd82" name="ab5f26c843bb604f4287d7f8374accd82"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>Size</b> = 0</td></tr>
+<tr class="memitem:a97072e4dbab0a77f38b8a74bdd50ed9c" id="r_a97072e4dbab0a77f38b8a74bdd50ed9c"><td class="memItemLeft" align="right" valign="top"><a id="a97072e4dbab0a77f38b8a74bdd50ed9c" name="a97072e4dbab0a77f38b8a74bdd50ed9c"></a>
+<a class="el" href="classNNet_1_1NActors_1_1TMessagesFactory.html#a11bfb453e8587ed1ecfc1d695de99412">TMessagesFactory::TPayloadWrite</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Write</b> = nullptr</td></tr>
+<tr class="memitem:a2e0869b6bb04aa101309867195fedaf7" id="r_a2e0869b6bb04aa101309867195fedaf7"><td class="memItemLeft" align="right" valign="top"><a id="a2e0869b6bb04aa101309867195fedaf7" name="a2e0869b6bb04aa101309867195fedaf7"></a>
+<a class="el" href="structNNet_1_1NActors_1_1TBlob.html">TBlob</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Blob</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Producer lock of <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread.">TThreadedNode</a></span> for a single producer thread: locks nothing. </p>
+<div class="textblock"><p>A payload that the writer of a node puts into its frame before the frame goes to the socket, at <span class="tt">Offset</span> of the buffer of the frames (see <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TMessagesFactory.html#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TPoolNode writes the payloads of Near objects of T on the loop that owns...">TMessagesFactory::RegisterPayloadWriter</a></span>). </p>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
-<li>coroio/actors/<a class="el" href="threaded__node_8hpp_source.html">threaded_node.hpp</a></li>
+<li>coroio/actors/<a class="el" href="node_8hpp_source.html">node.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -144,7 +145,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>unlock</b> ()</td></t
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>NNet</b></li><li class="navelem"><b>NActors</b></li><li class="navelem"><a href="structNNet_1_1NActors_1_1TNullLock.html">TNullLock</a></li>
+    <li class="navelem"><b>NNet</b></li><li class="navelem"><b>NActors</b></li><li class="navelem"><a href="structNNet_1_1NActors_1_1TDeferredPayload.html">TDeferredPayload</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

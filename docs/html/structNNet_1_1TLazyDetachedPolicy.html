@@ -113,6 +113,8 @@ $(function(){initNavTree('structNNet_1_1TLazyDetachedPolicy.html','','structNNet
   <div class="headertitle"><div class="title">NNet::TLazyDetachedPolicy Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="corochain_8hpp_source.html">corochain.hpp</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NNet::TLazyDetachedPolicy:</div>
 <div class="dyncontent">
@@ -132,10 +134,15 @@ std::suspend_never&#160;</td><td class="memItemRight" valign="bottom"><b>final_s
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a5557701a36253c14a0e8c0dfe00a69c0" id="r_a5557701a36253c14a0e8c0dfe00a69c0"><td class="memItemLeft" align="right" valign="top"><a id="a5557701a36253c14a0e8c0dfe00a69c0" name="a5557701a36253c14a0e8c0dfe00a69c0"></a>
-void *&#160;</td><td class="memItemRight" valign="bottom"><b>Poller</b> = nullptr</td></tr>
+<tr class="memitem:aa8b0f145ba6e7ca14d797e8829d354de" id="r_aa8b0f145ba6e7ca14d797e8829d354de"><td class="memItemLeft" align="right" valign="top"><a id="aa8b0f145ba6e7ca14d797e8829d354de" name="aa8b0f145ba6e7ca14d797e8829d354de"></a>
+<a class="el" href="classNNet_1_1TPollerBase.html">TPollerBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>Poller</b> = nullptr</td></tr>
+<tr class="memitem:aa7ff484119cbf6b25b0e14d1d14b221d" id="r_aa7ff484119cbf6b25b0e14d1d14b221d"><td class="memItemLeft" align="right" valign="top"><a id="aa7ff484119cbf6b25b0e14d1d14b221d" name="aa7ff484119cbf6b25b0e14d1d14b221d"></a>
+std::thread::id&#160;</td><td class="memItemRight" valign="bottom"><b>Thread</b></td></tr>
 </table>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Policy of a lazy task that frees itself when it ends, as the tasks of <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a3545008e2de9a1501b4dba75bb04a960" title="Starts task on the loop thread, with the poller of the loop as its TCurrentPoller....">TLoopThread::Submit()</a></span>.</p>
+<p>Its exception is not rethrown from <span class="tt">resume()</span>: that may be an inline resume by another coroutine (a resolver, an Ask), which it would end. It goes to the poller that started the task, and <span class="tt"><a class="el" href="classNNet_1_1TLoop.html#ad528377d1b81c264334d7271953b6e2b" title="Runs one event-loop iteration: polls for I/O/timer events then resumes all coroutines whose events fi...">TLoop::Step()</a></span> rethrows it. A task started without a poller, or that ends on another thread than the one that started it, aborts the process instead, as <span class="tt"><a class="el" href="structNNet_1_1TVoidTask.html" title="Fire-and-forget coroutine handle.">TVoidTask</a></span> does. </p>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>coroio/<a class="el" href="corochain_8hpp_source.html">corochain.hpp</a></li>
 </ul>
 </div><!-- contents -->

@@ -122,7 +122,7 @@ $(function(){initNavTree('classNNet_1_1NActors_1_1TMessagesFactory.html','','cla
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:TPayloadWriter" id="r_TPayloadWriter"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html">TPayloadWriter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The payload writer of a type, see <span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TThreadedNode writes the payloads of Near objects of T on its I/O thread...">RegisterPayloadWriter</a></span>.  <a href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The payload writer of a type, see <span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TPoolNode writes the payloads of Near objects of T on the loop that owns...">RegisterPayloadWriter</a></span>.  <a href="structNNet_1_1NActors_1_1TMessagesFactory_1_1TPayloadWriter.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -137,7 +137,7 @@ template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ace0e98eebc74d309d6de080bfe82339c template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><b>RegisterSerializer</b> ()</td></tr>
 <tr class="memitem:a61d9c6967e069f54ff600025af402211" id="r_a61d9c6967e069f54ff600025af402211"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a61d9c6967e069f54ff600025af402211 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61d9c6967e069f54ff600025af402211">RegisterPayloadWriter</a> ()</td></tr>
-<tr class="memdesc:a61d9c6967e069f54ff600025af402211"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">RegisterSerializer&lt;T&gt;</span>, and a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread.">TThreadedNode</a></span> writes the payloads of Near objects of <span class="tt">T</span> on its I/O thread.  <br /></td></tr>
+<tr class="memdesc:a61d9c6967e069f54ff600025af402211"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">RegisterSerializer&lt;T&gt;</span>, and a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html" title="INode of a TLoopPool: any thread writes frames, and the socket is written on one loop of the pool.">TPoolNode</a></span> writes the payloads of Near objects of <span class="tt">T</span> on the loop that owns its socket.  <br /></td></tr>
 <tr class="memitem:af02826724a1e069b17d3c18565b09f21" id="r_af02826724a1e069b17d3c18565b09f21"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:af02826724a1e069b17d3c18565b09f21 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af02826724a1e069b17d3c18565b09f21">RegisterDeserializer</a> ()</td></tr>
 <tr class="memdesc:af02826724a1e069b17d3c18565b09f21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the conversion of a Far blob of <span class="tt">T</span> into a Near one, see <span class="tt"><a class="el" href="#acabeee2d332c91cff19512e59e2087ab" title="Builds the object of a Far blob with DeserializeFrom and returns it as a Near blob.">DeserializeFar</a></span>.  <br /></td></tr>
@@ -154,10 +154,10 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>PayloadAlignment</b
 <div class="textblock"><p>Serializers and deserializers of message types, by message id. </p>
 <ul>
 <li><span class="tt">RegisterSerializer&lt;T&gt;</span> lets a node write <span class="tt">T</span> to the wire.</li>
-<li><span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TThreadedNode writes the payloads of Near objects of T on its I/O thread...">RegisterPayloadWriter</a>&lt;T&gt;</span> also lets a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread.">TThreadedNode</a></span> write the payloads of Near objects of <span class="tt">T</span> on its I/O thread; the I/O thread does not read the factory for it.</li>
-<li><span class="tt"><a class="el" href="#af02826724a1e069b17d3c18565b09f21" title="Registers the conversion of a Far blob of T into a Near one, see DeserializeFar.">RegisterDeserializer</a>&lt;T&gt;</span> lets a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedInbound.html" title="Accepts and reads the inbound connections of an actor system on an I/O thread.">TThreadedInbound</a></span> build <span class="tt">T</span> on its I/O thread.</li>
+<li><span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TPoolNode writes the payloads of Near objects of T on the loop that owns...">RegisterPayloadWriter</a>&lt;T&gt;</span> also lets a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html" title="INode of a TLoopPool: any thread writes frames, and the socket is written on one loop of the pool.">TPoolNode</a></span> write the payloads of Near objects of <span class="tt">T</span> on the loop that owns its socket; that loop does not read the factory for it.</li>
+<li><span class="tt"><a class="el" href="#af02826724a1e069b17d3c18565b09f21" title="Registers the conversion of a Far blob of T into a Near one, see DeserializeFar.">RegisterDeserializer</a>&lt;T&gt;</span> lets the loop that reads an inbound connection of <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TPoolActorSystem.html#a926f565aa401729eeeb19776fd68b569" title="Accepts the connections of other nodes on listener and starts connecting the nodes....">TPoolActorSystem::Serve</a></span> build <span class="tt">T</span>.</li>
 </ul>
-<p>Registration and the lookups of the nodes run on the thread of the actor system. Register the deserializers before the inbound threads start: they read the factory. </p>
+<p>Registration takes no lock and may reallocate the tables of all types, which the nodes read on the threads that send and the loops read for their inbound connections. Register all types before the pool starts or before any send; later, only the one thread that sends may register serializers and payload writers, as on a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorSystem.html" title="Single-threaded actor runtime.">TActorSystem</a></span>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="acabeee2d332c91cff19512e59e2087ab" name="acabeee2d332c91cff19512e59e2087ab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acabeee2d332c91cff19512e59e2087ab">&#9670;&#160;</a></span>DeserializeFar()</h2>
@@ -213,7 +213,7 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>PayloadAlignment</b
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The writer registered with <span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TThreadedNode writes the payloads of Near objects of T on its I/O thread...">RegisterPayloadWriter</a></span> for <span class="tt">messageId</span>, or nullptr. The pointer is valid until the next registration. </p>
+<p>The writer registered with <span class="tt"><a class="el" href="#a61d9c6967e069f54ff600025af402211" title="RegisterSerializer&lt;T&gt;, and a TPoolNode writes the payloads of Near objects of T on the loop that owns...">RegisterPayloadWriter</a></span> for <span class="tt">messageId</span>, or nullptr. The pointer is valid until the next registration. </p>
 
 </div>
 </div>
@@ -272,11 +272,11 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><span class="tt">RegisterSerializer&lt;T&gt;</span>, and a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread.">TThreadedNode</a></span> writes the payloads of Near objects of <span class="tt">T</span> on its I/O thread. </p>
-<p>The node takes <span class="tt">SerializedSize</span> in <span class="tt">Send</span> and calls <span class="tt">SerializeTo</span> later, on its I/O thread, where it then destroys the object. So for <span class="tt">T</span>:</p><ul>
+<p><span class="tt">RegisterSerializer&lt;T&gt;</span>, and a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html" title="INode of a TLoopPool: any thread writes frames, and the socket is written on one loop of the pool.">TPoolNode</a></span> writes the payloads of Near objects of <span class="tt">T</span> on the loop that owns its socket. </p>
+<p>The node takes <span class="tt">SerializedSize</span> in <span class="tt">Send</span> and calls <span class="tt">SerializeTo</span> later, on the loop that owns its socket, where it then destroys the object. So for <span class="tt">T</span>:</p><ul>
 <li>what <span class="tt">SerializeTo</span> reads must not change, and must stay alive, until the object is destroyed;</li>
-<li>the destructor of the object and the deleter of its blob must be safe on the I/O thread;</li>
-<li><span class="tt">SerializeTo</span> must write every byte of <span class="tt">out</span>: the frame is not zeroed, and what it leaves is whatever the segment held before;</li>
+<li>the destructor of the object and the deleter of its blob must be safe on that loop;</li>
+<li><span class="tt">SerializeTo</span> must write every byte of <span class="tt">out</span>: the frame is not zeroed, and what it leaves is whatever the buffer held before;</li>
 <li><span class="tt">SerializeTo</span> must not throw: check the object in <span class="tt">SerializedSize</span>, which throws to the sender. An exception from <span class="tt">SerializeTo</span> terminates the process. </li>
 </ul>
 

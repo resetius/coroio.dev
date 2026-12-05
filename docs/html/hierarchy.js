@@ -32,8 +32,9 @@ var hierarchy =
     [ "NNet::NActors::IOutputStream", "classNNet_1_1NActors_1_1IOutputStream.html", [
       [ "NNet::NActors::INode", "classNNet_1_1NActors_1_1INode.html", [
         [ "NNet::NActors::TNode< TPoller >", "classNNet_1_1NActors_1_1TNode.html", null ],
-        [ "NNet::NActors::TThreadedNode< TPoller, TLock >", "classNNet_1_1NActors_1_1TThreadedNode.html", null ]
-      ] ]
+        [ "NNet::NActors::TPoolNode< TPoller >", "classNNet_1_1NActors_1_1TPoolNode.html", null ]
+      ] ],
+      [ "NNet::NActors::TPoolNode< TPoller >::TFrames", "classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html", null ]
     ] ],
     [ "NNet::IRouter", "structNNet_1_1IRouter.html", null ],
     [ "OVERLAPPED", null, [
@@ -56,15 +57,16 @@ var hierarchy =
     [ "NNet::NDetail::TCompletions", "classNNet_1_1NDetail_1_1TCompletions.html", null ],
     [ "NNet::NActors::TContextDeleter", "structNNet_1_1NActors_1_1TContextDeleter.html", null ],
     [ "NNet::TCurrentPoller&lt; PollerType &gt;", "structNNet_1_1TCurrentPoller.html", null ],
+    [ "NNet::NActors::TDeferredPayload", "structNNet_1_1NActors_1_1TDeferredPayload.html", null ],
     [ "NNet::TEagerFuturePolicy", "structNNet_1_1TEagerFuturePolicy.html", null ],
     [ "NNet::NActors::TEnvelope", "classNNet_1_1NActors_1_1TEnvelope.html", null ],
-    [ "NNet::NActors::TEnvelopeBatch", "structNNet_1_1NActors_1_1TEnvelopeBatch.html", null ],
     [ "NNet::NActors::TEnvelopeReader", "classNNet_1_1NActors_1_1TEnvelopeReader.html", null ],
     [ "NNet::TEvent", "structNNet_1_1TEvent.html", null ],
     [ "NNet::TFileOps", "classNNet_1_1TFileOps.html", null ],
     [ "NNet::TFinalAwaiter&lt; T &gt;", "structNNet_1_1TFinalAwaiter.html", null ],
     [ "NNet::NActors::TActorInternalState::TFlags", "structNNet_1_1NActors_1_1TActorInternalState_1_1TFlags.html", null ],
     [ "NNet::NActors::TActorSystem::TNodeState::TFlags", "structNNet_1_1NActors_1_1TActorSystem_1_1TNodeState_1_1TFlags.html", null ],
+    [ "NNet::NActors::TFrameLock", "classNNet_1_1NActors_1_1TFrameLock.html", null ],
     [ "NNet::TFuture&lt; T, TPolicy &gt;", "structNNet_1_1TFuture.html", null ],
     [ "NNet::TFuture&lt; void, TLazyDetachedPolicy &gt;", "structNNet_1_1TFuture_3_01void_00_01TLazyDetachedPolicy_01_4.html", null ],
     [ "NNet::TFutureBase&lt; T &gt;", "structNNet_1_1TFutureBase.html", [
@@ -93,7 +95,6 @@ var hierarchy =
     [ "NNet::TLoopThread&lt; TPoller &gt;", "classNNet_1_1TLoopThread.html", null ],
     [ "NNet::NActors::TMessagesFactory", "classNNet_1_1NActors_1_1TMessagesFactory.html", null ],
     [ "NNet::NDetail::TMpscRing&lt; T &gt;", "classNNet_1_1NDetail_1_1TMpscRing.html", null ],
-    [ "NNet::NActors::TNullLock", "structNNet_1_1NActors_1_1TNullLock.html", null ],
     [ "NNet::NDetail::TOperationState", "structNNet_1_1NDetail_1_1TOperationState.html", [
       [ "NNet::TIOCp::TOperation", "structNNet_1_1TIOCp_1_1TOperation.html", null ]
     ] ],
@@ -109,6 +110,7 @@ var hierarchy =
       [ "NNet::TSelect", "classNNet_1_1TSelect.html", null ],
       [ "NNet::TUring", "classNNet_1_1TUring.html", null ]
     ] ],
+    [ "NNet::NActors::TPoolActorSystem&lt; TPoller &gt;", "classNNet_1_1NActors_1_1TPoolActorSystem.html", null ],
     [ "NNet::TPromiseBase&lt; T &gt;", "structNNet_1_1TPromiseBase.html", [
       [ "NNet::TPromise< T >", "structNNet_1_1TPromise.html", null ]
     ] ],
@@ -116,7 +118,6 @@ var hierarchy =
       [ "NNet::TPromise< void >", "structNNet_1_1TPromise_3_01void_01_4.html", null ],
       [ "NNet::TPromise< void >", "structNNet_1_1TPromise_3_01void_01_4.html", null ]
     ] ],
-    [ "NNet::NActors::TQueuedDelivery", "classNNet_1_1NActors_1_1TQueuedDelivery.html", null ],
     [ "NNet::TRequest", "classNNet_1_1TRequest.html", null ],
     [ "NNet::TResolvConf", "classNNet_1_1TResolvConf.html", null ],
     [ "NNet::TResolver", "classNNet_1_1TResolver.html", null ],
@@ -126,6 +127,7 @@ var hierarchy =
       [ "NNet::NActors::has_data_members< T, typename >", "structNNet_1_1NActors_1_1has__data__members.html", null ],
       [ "NNet::NActors::is_local_message< T, std::void_t< typename T::LocalMessage > >", "structNNet_1_1NActors_1_1is__local__message_3_01T_00_01std_1_1void__t_3_01typename_01T_1_1LocalMessage_01_4_01_4.html", null ]
     ] ],
+    [ "NNet::TRunQueue", "classNNet_1_1TRunQueue.html", null ],
     [ "NNet::TSocketBase&lt; TSockOps &gt;", "classNNet_1_1TSocketBase.html", [
       [ "NNet::TSocket", "classNNet_1_1TSocket.html", [
         [ "NNet::TPollerDrivenSocket< TIOCp >", "classNNet_1_1TPollerDrivenSocket.html", null ],
@@ -145,7 +147,6 @@ var hierarchy =
     [ "NNet::TSslContext", "structNNet_1_1TSslContext.html", null ],
     [ "NNet::TSslSocket&lt; TSocket &gt;", "classNNet_1_1TSslSocket.html", null ],
     [ "NNet::TStructReader&lt; T, TSocket &gt;", "structNNet_1_1TStructReader.html", null ],
-    [ "NNet::NActors::TThreadedInbound&lt; TPoller, TDelivery, TEnvelopeReader &gt;", "classNNet_1_1NActors_1_1TThreadedInbound.html", null ],
     [ "NNet::TTimer", "structNNet_1_1TTimer.html", null ],
     [ "NNet::TTypelessSocket", "structNNet_1_1TTypelessSocket.html", null ],
     [ "NNet::NActors::TUnboundedVectorQueue&lt; T &gt;", "structNNet_1_1NActors_1_1TUnboundedVectorQueue.html", null ],
@@ -154,6 +155,7 @@ var hierarchy =
     [ "NNet::TVoidSuspendedPromise", "structNNet_1_1TVoidSuspendedPromise.html", null ],
     [ "NNet::TWebServer&lt; TSocket &gt;", "classNNet_1_1TWebServer.html", null ],
     [ "NNet::TWebSocket&lt; TSocket &gt;", "classNNet_1_1TWebSocket.html", null ],
+    [ "NNet::NActors::TYieldClock", "classNNet_1_1NActors_1_1TYieldClock.html", null ],
     [ "NNet::NActors::TZeroCopyEnvelopeReader", "classNNet_1_1NActors_1_1TZeroCopyEnvelopeReader.html", null ],
     [ "NNet::NActors::TZeroCopyEnvelopeReaderV2", "classNNet_1_1NActors_1_1TZeroCopyEnvelopeReaderV2.html", null ],
     [ "NNet::TZeroCopyLineSplitter", "structNNet_1_1TZeroCopyLineSplitter.html", null ]

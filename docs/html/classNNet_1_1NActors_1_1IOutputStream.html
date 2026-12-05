@@ -124,9 +124,10 @@ Inheritance diagram for NNet::NActors::IOutputStream:</div>
  <div class="center">
   <img src="classNNet_1_1NActors_1_1IOutputStream.png" usemap="#NNet_3A_3ANActors_3A_3AIOutputStream_map" alt=""/>
   <map id="NNet_3A_3ANActors_3A_3AIOutputStream_map" name="NNet_3A_3ANActors_3A_3AIOutputStream_map">
-<area href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer." alt="NNet::NActors::INode" shape="rect" coords="153,56,449,80"/>
-<area href="classNNet_1_1NActors_1_1TNode.html" title="Concrete INode implementation for a single remote actor-system endpoint." alt="NNet::NActors::TNode&lt; TPoller &gt;" shape="rect" coords="0,112,296,136"/>
-<area href="classNNet_1_1NActors_1_1TThreadedNode.html" title="INode that writes to its socket on another thread." alt="NNet::NActors::TThreadedNode&lt; TPoller, TLock &gt;" shape="rect" coords="306,112,602,136"/>
+<area href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer." alt="NNet::NActors::INode" shape="rect" coords="144,56,423,80"/>
+<area href="classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html" title="Writes whole frames into the node as an IOutputStream, e.g. for SerializeFarInplace." alt="NNet::NActors::TPoolNode&lt; TPoller &gt;::TFrames" shape="rect" coords="433,56,712,80"/>
+<area href="classNNet_1_1NActors_1_1TNode.html" title="Concrete INode implementation for a single remote actor-system endpoint." alt="NNet::NActors::TNode&lt; TPoller &gt;" shape="rect" coords="0,112,279,136"/>
+<area href="classNNet_1_1NActors_1_1TPoolNode.html" title="INode of a TLoopPool: any thread writes frames, and the socket is written on one loop of the pool." alt="NNet::NActors::TPoolNode&lt; TPoller &gt;" shape="rect" coords="289,112,568,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -165,7 +166,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Reserves <span class="tt">size</span> contiguous bytes after the committed ones and returns a span over them. A reservation that is not committed (its writer threw) is reused by the next <span class="tt"><a class="el" href="#a854c4a4f5da48de1ff89a4117d77b525">Acquire</a></span>. </p>
 
-<p>Implemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#a9f005c4a76d32696c9795586670c92f3">NNet::NActors::TNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html#accbac07d9f1394111cd679a28f46b581">NNet::NActors::TThreadedNode&lt; TPoller, TLock &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#a9f005c4a76d32696c9795586670c92f3">NNet::NActors::TNode&lt; TPoller &gt;</a>, <a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html#a0240892f004e0a1020eff8504f9394d1">NNet::NActors::TPoolNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html#aa80e84271c4e66bad0f9261cad9f0eb5">NNet::NActors::TPoolNode&lt; TPoller &gt;::TFrames</a>.</p>
 
 </div>
 </div>
@@ -194,7 +195,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Marks <span class="tt">size</span> previously acquired bytes as ready to send. </p>
 
-<p>Implemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#aad42b866d192ddc762becb19eca2030b">NNet::NActors::TNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html#a04c5e67dfe0647c8c28b52d7b12a1dc2">NNet::NActors::TThreadedNode&lt; TPoller, TLock &gt;</a>.</p>
+<p>Implemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#aad42b866d192ddc762becb19eca2030b">NNet::NActors::TNode&lt; TPoller &gt;</a>, <a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html#aceb593fd90286e34a745b84a5b609572">NNet::NActors::TPoolNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html#ade2abe1a9bb1177016b7a53dd0bf22d0">NNet::NActors::TPoolNode&lt; TPoller &gt;::TFrames</a>.</p>
 
 </div>
 </div>
@@ -222,7 +223,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Stream offset of the next <span class="tt"><a class="el" href="#a854c4a4f5da48de1ff89a4117d77b525">Acquire</a></span>, or a value congruent to it mod <span class="tt">MaxPayloadAlignment</span>: payloads with <span class="tt">PayloadAlignment</span> are padded relative to it, and only their writers call it. The default suits a stream that keeps each frame in its own buffer. </p>
 
-<p>Reimplemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#a6a856cca6c60f6f0b304513e121128e5">NNet::NActors::TNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TThreadedNode.html#a8e7694b969a56946595e4ac1e53fdcd3">NNet::NActors::TThreadedNode&lt; TPoller, TLock &gt;</a>.</p>
+<p>Reimplemented in <a class="el" href="classNNet_1_1NActors_1_1TNode.html#a6a856cca6c60f6f0b304513e121128e5">NNet::NActors::TNode&lt; TPoller &gt;</a>, <a class="el" href="classNNet_1_1NActors_1_1TPoolNode.html#aca44d80824d8986627bf0ebeadef04a4">NNet::NActors::TPoolNode&lt; TPoller &gt;</a>, and <a class="el" href="classNNet_1_1NActors_1_1TPoolNode_1_1TFrames.html#af511b208067dd23ff916010309d4fe6b">NNet::NActors::TPoolNode&lt; TPoller &gt;::TFrames</a>.</p>
 
 </div>
 </div>
