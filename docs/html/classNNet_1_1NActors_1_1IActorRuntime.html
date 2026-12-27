@@ -175,6 +175,9 @@ TNodeId&#160;</td><td class="memItemRight" valign="bottom"><b>NodeId_</b></td></
 Friends</h2></td></tr>
 <tr class="memitem:a406f48612e8660d6b77e46bdddac43f6" id="r_a406f48612e8660d6b77e46bdddac43f6"><td class="memItemLeft" align="right" valign="top"><a id="a406f48612e8660d6b77e46bdddac43f6" name="a406f48612e8660d6b77e46bdddac43f6"></a>
 class&#160;</td><td class="memItemRight" valign="bottom"><b>TActorContext</b></td></tr>
+<tr class="memitem:ad4dca4b249222aefbf12c2afebdd4e87" id="r_ad4dca4b249222aefbf12c2afebdd4e87"><td class="memTemplParams" colspan="2"><a id="ad4dca4b249222aefbf12c2afebdd4e87" name="ad4dca4b249222aefbf12c2afebdd4e87"></a>
+template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ad4dca4b249222aefbf12c2afebdd4e87 template"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><b>TAsk</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What a handler runs on: <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorSystem.html" title="Single-threaded actor runtime.">TActorSystem</a></span>, or one loop of an engine that has several. </p>
@@ -211,6 +214,7 @@ template&lt;typename T, typename TQuestion&gt; </div>
 
 <p>Sends a request and returns an awaitable for the reply of type <span class="tt">T</span>. </p>
 <p>Registers a temporary one-shot actor that captures the reply and self-destructs via <span class="tt"><a class="el" href="structNNet_1_1NActors_1_1TPoison.html" title="System message that terminates the receiving actor.">TPoison</a></span>. Must be <span class="tt">co_await</span>-ed inside <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1ICoroActor.html#af05a33d9500bef58393b020bb711b62f" title="Asynchronous message handler (override in subclass).">ICoroActor::CoReceive</a></span> or an async <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBehavior.html#af624b4b6be57c85e6c6b3260c9807161" title="Process incoming message with automatic type dispatch.">TBehavior::Receive</a></span>.</p>
+<p>The awaiting coroutine resumes on the loop of this runtime, for a handler the loop it runs on. A coroutine that awaits it on another thread moves to that loop, so it must have been started lazily (see <span class="tt"><a class="el" href="classNNet_1_1TLoopThread.html#a47c92e56022ec1680950d1f22e3ffe91" title="Resumes the suspended coroutine handle on the loop thread. Any thread.">TLoopThread::Post</a></span>).</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>Expected reply message type. </td></tr>
