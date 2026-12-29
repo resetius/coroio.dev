@@ -173,7 +173,12 @@ const THeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Heade
 </div><div class="memdoc">
 
 <p>Reads and returns the entire request body as a string. </p>
-<p>Buffers all data up to <span class="tt">Content-Length</span> or until the final chunk. Throws on connection close before body is complete. </p>
+<p>Buffers all data up to <span class="tt">Content-Length</span> or until the final chunk. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the connection closes before the body is complete. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -197,7 +202,13 @@ const THeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Heade
 </div><div class="memdoc">
 
 <p>Reads up to <span class="tt">size</span> bytes of the request body into <span class="tt">buffer</span>. </p>
-<p>Returns bytes read, <span class="tt">0</span> at end-of-body, or a negative retry hint. Respects <span class="tt">Content-Length</span> and chunked encoding transparently. </p>
+<p>Returns bytes read, <span class="tt">0</span> at end-of-body, or a negative retry hint. Respects <span class="tt">Content-Length</span> and chunked encoding transparently.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the connection closes before the body is complete. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

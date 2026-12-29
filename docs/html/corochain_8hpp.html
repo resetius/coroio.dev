@@ -122,6 +122,7 @@ $(function(){initNavTree('corochain_8hpp.html','',''); });
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
 <code>#include &lt;exception&gt;</code><br />
+<code>#include &lt;thread&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;promises.hpp&quot;</code><br />
 <code>#include &quot;poller.hpp&quot;</code><br />
@@ -208,9 +209,9 @@ Example Usage</h2>
 <div class="line">    <span class="keyword">co_return</span> result;</div>
 <div class="line">}</div>
 <div class="ttc" id="acorochain_8hpp_html"><div class="ttname"><a href="corochain_8hpp.html">corochain.hpp</a></div><div class="ttdoc">Implementation of a promise/future system for coroutines.</div></div>
-<div class="ttc" id="acorochain_8hpp_html_aac05bd9ab44dfb1d8e3448e79801e4c6"><div class="ttname"><a href="#aac05bd9ab44dfb1d8e3448e79801e4c6">NNet::Any</a></div><div class="ttdeci">TFuture&lt; T &gt; Any(std::vector&lt; TFuture&lt; T &gt; &gt; &amp;&amp;futures)</div><div class="ttdoc">Returns the result of whichever future completes first.</div><div class="ttdef"><b>Definition</b> corochain.hpp:405</div></div>
-<div class="ttc" id="acorochain_8hpp_html_adb78d9d3ff33476a0eeca4d1a4232f75"><div class="ttname"><a href="#adb78d9d3ff33476a0eeca4d1a4232f75">NNet::All</a></div><div class="ttdeci">TFuture&lt; std::vector&lt; T &gt; &gt; All(std::vector&lt; TFuture&lt; T &gt; &gt; &amp;&amp;futures)</div><div class="ttdoc">Awaits every future in order and collects their results.</div><div class="ttdef"><b>Definition</b> corochain.hpp:369</div></div>
-<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdef"><b>Definition</b> corochain.hpp:74</div></div>
+<div class="ttc" id="acorochain_8hpp_html_aac05bd9ab44dfb1d8e3448e79801e4c6"><div class="ttname"><a href="#aac05bd9ab44dfb1d8e3448e79801e4c6">NNet::Any</a></div><div class="ttdeci">TFuture&lt; T &gt; Any(std::vector&lt; TFuture&lt; T &gt; &gt; &amp;&amp;futures)</div><div class="ttdoc">Returns the result of whichever future completes first.</div><div class="ttdef"><b>Definition</b> corochain.hpp:432</div></div>
+<div class="ttc" id="acorochain_8hpp_html_adb78d9d3ff33476a0eeca4d1a4232f75"><div class="ttname"><a href="#adb78d9d3ff33476a0eeca4d1a4232f75">NNet::All</a></div><div class="ttdeci">TFuture&lt; std::vector&lt; T &gt; &gt; All(std::vector&lt; TFuture&lt; T &gt; &gt; &amp;&amp;futures)</div><div class="ttdoc">Awaits every future in order and collects their results.</div><div class="ttdef"><b>Definition</b> corochain.hpp:396</div></div>
+<div class="ttc" id="astructNNet_1_1TFuture_html"><div class="ttname"><a href="structNNet_1_1TFuture.html">NNet::TFuture</a></div><div class="ttdef"><b>Definition</b> corochain.hpp:75</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="adb78d9d3ff33476a0eeca4d1a4232f75" name="adb78d9d3ff33476a0eeca4d1a4232f75"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adb78d9d3ff33476a0eeca4d1a4232f75">&#9670;&#160;</a></span>All() <span class="overload">[1/2]</span></h2>
