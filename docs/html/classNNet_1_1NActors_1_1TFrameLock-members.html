@@ -84,7 +84,7 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classNNet_1_1NActors_1_1TQueuedDelivery.html','',''); });
+$(function(){initNavTree('classNNet_1_1NActors_1_1TFrameLock.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -110,20 +110,14 @@ $(function(){initNavTree('classNNet_1_1NActors_1_1TQueuedDelivery.html','',''); 
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">NNet::NActors::TQueuedDelivery Member List</div></div>
+  <div class="headertitle"><div class="title">NNet::NActors::TFrameLock Member List</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>, including all inherited members.</p>
+<p>This is the complete list of members for <a class="el" href="classNNet_1_1NActors_1_1TFrameLock.html">NNet::NActors::TFrameLock</a>, including all inherited members.</p>
 <table class="directory">
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>DefaultLimit</b> (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a8e63add5fea4bf54dd0190fb7e8f25dd">Deliver</a>(std::unique_ptr&lt; TEnvelopeBatch &gt; batch)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a5c6ad0f894ba7b481aca520571ba20ff">Full</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(const TQueuedDelivery &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a83b32bd70fedc641a84283d820c6cd83">QueuedBytes</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>TQueuedDelivery</b>(TActorSystem &amp;system, size_t limit=DefaultLimit) (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TQueuedDelivery</b>(const TQueuedDelivery &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a5fca415ea4738230b64a7eabd0b1400e">~TQueuedDelivery</a>()</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>lock</b>() noexcept (defined in <a class="el" href="classNNet_1_1NActors_1_1TFrameLock.html">NNet::NActors::TFrameLock</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TFrameLock.html">NNet::NActors::TFrameLock</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>unlock</b>() noexcept (defined in <a class="el" href="classNNet_1_1NActors_1_1TFrameLock.html">NNet::NActors::TFrameLock</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TFrameLock.html">NNet::NActors::TFrameLock</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
