@@ -21,7 +21,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>COROIO: Member List</title>
+<title>COROIO: NNet::TDelimiterNotFound Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -84,7 +84,7 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classNNet_1_1NActors_1_1TQueuedDelivery.html','',''); });
+$(function(){initNavTree('structNNet_1_1TDelimiterNotFound.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -110,26 +110,39 @@ $(function(){initNavTree('classNNet_1_1NActors_1_1TQueuedDelivery.html','',''); 
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">NNet::NActors::TQueuedDelivery Member List</div></div>
+  <div class="headertitle"><div class="title">NNet::TDelimiterNotFound Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>, including all inherited members.</p>
-<table class="directory">
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>DefaultLimit</b> (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a8e63add5fea4bf54dd0190fb7e8f25dd">Deliver</a>(std::unique_ptr&lt; TEnvelopeBatch &gt; batch)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a5c6ad0f894ba7b481aca520571ba20ff">Full</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(const TQueuedDelivery &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a83b32bd70fedc641a84283d820c6cd83">QueuedBytes</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>TQueuedDelivery</b>(TActorSystem &amp;system, size_t limit=DefaultLimit) (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TQueuedDelivery</b>(const TQueuedDelivery &amp;)=delete (defined in <a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html#a5fca415ea4738230b64a7eabd0b1400e">~TQueuedDelivery</a>()</td><td class="entry"><a class="el" href="classNNet_1_1NActors_1_1TQueuedDelivery.html">NNet::NActors::TQueuedDelivery</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-</table></div><!-- contents -->
+<p>Thrown by <span class="tt"><a class="el" href="structNNet_1_1TByteReader.html#ac29ead2bf4dfff9205f5fdff3782ddb5" title="Reads data until the given delimiter is encountered.">TByteReader::ReadUntil</a></span> when the delimiter does not end within <span class="tt">maxSize</span> bytes.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="sockutils_8hpp_source.html">sockutils.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for NNet::TDelimiterNotFound:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structNNet_1_1TDelimiterNotFound.png" alt=""/>
+ </div></div>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Thrown by <span class="tt"><a class="el" href="structNNet_1_1TByteReader.html#ac29ead2bf4dfff9205f5fdff3782ddb5" title="Reads data until the given delimiter is encountered.">TByteReader::ReadUntil</a></span> when the delimiter does not end within <span class="tt">maxSize</span> bytes. </p>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
+<li>coroio/<a class="el" href="sockutils_8hpp_source.html">sockutils.hpp</a></li>
+</ul>
+</div><!-- contents -->
 </div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><b>NNet</b></li><li class="navelem"><a href="structNNet_1_1TDelimiterNotFound.html">TDelimiterNotFound</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

@@ -127,8 +127,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab079162384fedc8037d1778ddf3f289b" id="r_ab079162384fedc8037d1778ddf3f289b"><td class="memItemLeft" align="right" valign="top"><a id="ab079162384fedc8037d1778ddf3f289b" name="ab079162384fedc8037d1778ddf3f289b"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>THostPort</b> (const std::string &amp;host, int port)</td></tr>
 <tr class="memdesc:ab079162384fedc8037d1778ddf3f289b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs from separate host and port values. <br /></td></tr>
-<tr class="memitem:a4b73f1d9161d288fe093b88a004695ed" id="r_a4b73f1d9161d288fe093b88a004695ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; <a class="el" href="classNNet_1_1TAddress.html">TAddress</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b73f1d9161d288fe093b88a004695ed">Resolve</a> (<a class="el" href="classNNet_1_1TResolver.html">TResolver</a> &amp;resolver)</td></tr>
-<tr class="memdesc:a4b73f1d9161d288fe093b88a004695ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves the host to a <span class="tt"><a class="el" href="classNNet_1_1TAddress.html" title="A class representing an IPv4 or IPv6 address (with port).">TAddress</a></span> using the given resolver.  <br /></td></tr>
+<tr class="memitem:a883906995d7462695d2f100336f05f7f" id="r_a883906995d7462695d2f100336f05f7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; <a class="el" href="classNNet_1_1TAddress.html">TAddress</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a883906995d7462695d2f100336f05f7f">Resolve</a> (<a class="el" href="classNNet_1_1TResolver.html">TResolver</a> &amp;resolver, TTime deadline=TTime::max())</td></tr>
+<tr class="memdesc:a883906995d7462695d2f100336f05f7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves the host to a <span class="tt"><a class="el" href="classNNet_1_1TAddress.html" title="A class representing an IPv4 or IPv6 address (with port).">TAddress</a></span> using the given resolver.  <br /></td></tr>
 <tr class="memitem:aa34220da1ffefeeca90c2d1e1bd9169d" id="r_aa34220da1ffefeeca90c2d1e1bd9169d"><td class="memItemLeft" align="right" valign="top"><a id="aa34220da1ffefeeca90c2d1e1bd9169d" name="aa34220da1ffefeeca90c2d1e1bd9169d"></a>
 const std::string&#160;</td><td class="memItemRight" valign="bottom"><b>ToString</b> () const</td></tr>
 <tr class="memitem:af098d331ff36a7378354c445fcf7da3d" id="r_af098d331ff36a7378354c445fcf7da3d"><td class="memItemLeft" align="right" valign="top"><a id="af098d331ff36a7378354c445fcf7da3d" name="af098d331ff36a7378354c445fcf7da3d"></a>
@@ -138,14 +138,14 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>GetPort</b> () const</
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A <span class="tt">host:port</span> pair that resolves to a <span class="tt"><a class="el" href="classNNet_1_1TAddress.html" title="A class representing an IPv4 or IPv6 address (with port).">TAddress</a></span>. </p>
-<p>If <span class="tt">host</span> is a literal IPv4 or IPv6 address, <span class="tt"><a class="el" href="#a4b73f1d9161d288fe093b88a004695ed" title="Resolves the host to a TAddress using the given resolver.">Resolve()</a></span> returns immediately without querying DNS. Otherwise it delegates to <span class="tt"><a class="el" href="classNNet_1_1TResolver.html#a7c4639cf1885147b4f3bfdf7324258c7" title="Resolves a hostname to a list of IP addresses.">TResolver::Resolve()</a></span>.</p>
+<p>If <span class="tt">host</span> is a literal IPv4 or IPv6 address, <span class="tt"><a class="el" href="#a883906995d7462695d2f100336f05f7f" title="Resolves the host to a TAddress using the given resolver.">Resolve()</a></span> returns immediately without querying DNS. Otherwise it delegates to <span class="tt"><a class="el" href="classNNet_1_1TResolver.html#a4188688c3e097c3106885e49c590b9fd" title="Resolves a hostname to a list of IP addresses.">TResolver::Resolve()</a></span>.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classNNet_1_1TAddress.html">TAddress</a> addr = <span class="keyword">co_await</span> <a class="code hl_function" href="#a6b549e6d3fef29e7c7461599bd6f42d0">THostPort</a>(<span class="stringliteral">&quot;example.com&quot;</span>, 443).Resolve(resolver);</div>
 <div class="line"><a class="code hl_class" href="classNNet_1_1TAddress.html">TAddress</a> ip   = <span class="keyword">co_await</span> <a class="code hl_function" href="#a6b549e6d3fef29e7c7461599bd6f42d0">THostPort</a>(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, 8080).Resolve(resolver); <span class="comment">// no DNS</span></div>
 <div class="ttc" id="aclassNNet_1_1TAddress_html"><div class="ttname"><a href="classNNet_1_1TAddress.html">NNet::TAddress</a></div><div class="ttdoc">A class representing an IPv4 or IPv6 address (with port).</div><div class="ttdef"><b>Definition</b> address.hpp:38</div></div>
-<div class="ttc" id="aclassNNet_1_1THostPort_html_a6b549e6d3fef29e7c7461599bd6f42d0"><div class="ttname"><a href="#a6b549e6d3fef29e7c7461599bd6f42d0">NNet::THostPort::THostPort</a></div><div class="ttdeci">THostPort(const std::string &amp;hostPort)</div><div class="ttdoc">Parses a &quot;host:port&quot; string.</div><div class="ttdef"><b>Definition</b> resolver.cpp:289</div></div>
+<div class="ttc" id="aclassNNet_1_1THostPort_html_a6b549e6d3fef29e7c7461599bd6f42d0"><div class="ttname"><a href="#a6b549e6d3fef29e7c7461599bd6f42d0">NNet::THostPort::THostPort</a></div><div class="ttdeci">THostPort(const std::string &amp;hostPort)</div><div class="ttdoc">Parses a &quot;host:port&quot; string.</div><div class="ttdef"><b>Definition</b> resolver.cpp:359</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a4b73f1d9161d288fe093b88a004695ed" name="a4b73f1d9161d288fe093b88a004695ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b73f1d9161d288fe093b88a004695ed">&#9670;&#160;</a></span>Resolve()</h2>
+<a id="a883906995d7462695d2f100336f05f7f" name="a883906995d7462695d2f100336f05f7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883906995d7462695d2f100336f05f7f">&#9670;&#160;</a></span>Resolve()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -156,8 +156,12 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>GetPort</b> () const</
         <tr>
           <td class="memname"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; <a class="el" href="classNNet_1_1TAddress.html">TAddress</a> &gt; NNet::THostPort::Resolve </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classNNet_1_1TResolver.html">TResolver</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>resolver</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classNNet_1_1TResolver.html">TResolver</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>resolver</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">TTime</td>          <td class="paramname"><span class="paramname"><em>deadline</em></span><span class="paramdefsep"> = </span><span class="paramdefval">TTime::max()</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -168,7 +172,7 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>GetPort</b> () const</
 </div><div class="memdoc">
 
 <p>Resolves the host to a <span class="tt"><a class="el" href="classNNet_1_1TAddress.html" title="A class representing an IPv4 or IPv6 address (with port).">TAddress</a></span> using the given resolver. </p>
-<p>Skips DNS if <span class="tt">host</span> is already a literal IP. Throws <span class="tt">std::runtime_error</span> if DNS returns no addresses. </p>
+<p>Skips DNS if <span class="tt">host</span> is already a literal IP. Throws <span class="tt">std::runtime_error</span> if DNS returns no addresses. <span class="tt">deadline</span> bounds the lookup as in <span class="tt"><a class="el" href="classNNet_1_1TResolver.html#a4188688c3e097c3106885e49c590b9fd" title="Resolves a hostname to a list of IP addresses.">TResolver::Resolve()</a></span>. </p>
 
 </div>
 </div>

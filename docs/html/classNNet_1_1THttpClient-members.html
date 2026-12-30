@@ -84,7 +84,7 @@ $(function() { codefold.init(); });
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structNNet_1_1NActors_1_1TNullLock.html','',''); });
+$(function(){initNavTree('classNNet_1_1THttpClient.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -110,14 +110,22 @@ $(function(){initNavTree('structNNet_1_1NActors_1_1TNullLock.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">NNet::NActors::TNullLock Member List</div></div>
+  <div class="headertitle"><div class="title">NNet::THttpClient&lt; TSocket &gt; Member List</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="structNNet_1_1NActors_1_1TNullLock.html">NNet::NActors::TNullLock</a>, including all inherited members.</p>
+<p>This is the complete list of members for <a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a>, including all inherited members.</p>
 <table class="directory">
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>lock</b>() (defined in <a class="el" href="structNNet_1_1NActors_1_1TNullLock.html">NNet::NActors::TNullLock</a>)</td><td class="entry"><a class="el" href="structNNet_1_1NActors_1_1TNullLock.html">NNet::NActors::TNullLock</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>unlock</b>() (defined in <a class="el" href="structNNet_1_1NActors_1_1TNullLock.html">NNet::NActors::TNullLock</a>)</td><td class="entry"><a class="el" href="structNNet_1_1NActors_1_1TNullLock.html">NNet::NActors::TNullLock</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html#a2234bf7788ce6e36336873b1212fdcf9">Do</a>(const TRequest &amp;request)</td><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>FinishBodyRead</b>(const TBodyReader &amp;body) (defined in <a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html#adfb0511228db90c8ee2bb64ecca2415b">IsReusable</a>() const</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>operator=</b>(const THttpClient &amp;)=delete (defined in <a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a>)</td><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>StartBodyRead</b>() (defined in <a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>StartRequest</b>(const TRequest &amp;request) (defined in <a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>TakeHead</b>(std::string_view head) (defined in <a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html#a9d7eb2cbff1f38c83a1b7885294a814a">THttpClient</a>(TSocket &amp;&amp;socket)</td><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>THttpClient</b>(const THttpClient &amp;)=delete (defined in <a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a>)</td><td class="entry"><a class="el" href="classNNet_1_1THttpClient.html">NNet::THttpClient&lt; TSocket &gt;</a></td><td class="entry"></td></tr>
+  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>~THttpClientBase</b>()=default (defined in <a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a>)</td><td class="entry"><a class="el" href="classNNet_1_1NDetail_1_1THttpClientBase.html">NNet::NDetail::THttpClientBase</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
