@@ -132,7 +132,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>promise_type</b> = <
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Like <a class="el" href="structNNet_1_1TVoidTask.html" title="Fire-and-forget coroutine handle.">TVoidTask</a> but suspends at final_suspend instead of self-destructing. </p>
-<p>Used internally where the caller needs to manually destroy the coroutine after it completes. Not for general use — prefer <a class="el" href="structNNet_1_1TVoidTask.html" title="Fire-and-forget coroutine handle.">TVoidTask</a> or <a class="el" href="structNNet_1_1TFuture_3_01void_01_4.html" title="Owned coroutine handle for coroutines that return void.">TFuture&lt;void&gt;</a>. </p>
+<p>Used internally where the caller needs to manually destroy the coroutine after it completes. Not for general use — prefer <a class="el" href="structNNet_1_1TVoidTask.html" title="Fire-and-forget coroutine handle.">TVoidTask</a> or <a class="el" href="structNNet_1_1TFuture_3_01void_01_4.html" title="Owned coroutine handle for coroutines that return void.">TFuture&lt;void&gt;</a>. An exception that leaves it aborts the process, as with <a class="el" href="structNNet_1_1TVoidTask.html" title="Fire-and-forget coroutine handle.">TVoidTask</a>. </p>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>coroio/<a class="el" href="promises_8hpp_source.html">promises.hpp</a></li>
 </ul>
