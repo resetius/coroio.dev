@@ -114,7 +114,7 @@ $(function(){initNavTree('classNNet_1_1NActors_1_1TNode.html','','classNNet_1_1N
 </div><!--header-->
 <div class="contents">
 
-<p>Concrete <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer.">INode</a></span> implementation for a single remote actor-system endpoint.  
+<p>The node of the single-thread engine (<span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorSystem.html" title="Single-threaded actor runtime.">TActorSystem</a></span>): a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html" title="INode of an actor engine: producers write frames, and a writer coroutine writes the socket.">TBasicNode</a></span> on one loop.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="node_8hpp_source.html">node.hpp</a>&gt;</code></p>
@@ -124,8 +124,9 @@ Inheritance diagram for NNet::NActors::TNode&lt; TPoller &gt;:</div>
  <div class="center">
   <img src="classNNet_1_1NActors_1_1TNode.png" usemap="#NNet_3A_3ANActors_3A_3ATNode_3C_20TPoller_20_3E_map" alt=""/>
   <map id="NNet_3A_3ANActors_3A_3ATNode_3C_20TPoller_20_3E_map" name="NNet_3A_3ANActors_3A_3ATNode_3C_20TPoller_20_3E_map">
-<area href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer." alt="NNet::NActors::INode" shape="rect" coords="0,56,199,80"/>
-<area href="classNNet_1_1NActors_1_1IOutputStream.html" title="Abstract write-buffer interface used by the actor transport layer." alt="NNet::NActors::IOutputStream" shape="rect" coords="0,0,199,24"/>
+<area href="classNNet_1_1NActors_1_1TBasicNode.html" alt="NNet::NActors::TBasicNode&lt; TPoller, TNoLock, TDirectWake &gt;" shape="rect" coords="0,112,370,136"/>
+<area href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer." alt="NNet::NActors::INode" shape="rect" coords="0,56,370,80"/>
+<area href="classNNet_1_1NActors_1_1IOutputStream.html" title="Abstract write-buffer interface used by the actor transport layer." alt="NNet::NActors::IOutputStream" shape="rect" coords="0,0,370,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -133,30 +134,52 @@ Inheritance diagram for NNet::NActors::TNode&lt; TPoller &gt;:</div>
 Public Types</h2></td></tr>
 <tr class="memitem:abc289062cf5a809764fe9b6437c3fe4b" id="r_abc289062cf5a809764fe9b6437c3fe4b"><td class="memItemLeft" align="right" valign="top"><a id="abc289062cf5a809764fe9b6437c3fe4b" name="abc289062cf5a809764fe9b6437c3fe4b"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>TSocket</b> = typename TPoller::TSocket</td></tr>
+<tr class="inherit_header pub_types_classNNet_1_1NActors_1_1TBasicNode"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classNNet_1_1NActors_1_1TBasicNode')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html">NNet::NActors::TBasicNode&lt; TPoller, TNoLock, TDirectWake &gt;</a></td></tr>
+<tr class="memitem:afeaffa591b0766582731a450b7ab72ee inherit pub_types_classNNet_1_1NActors_1_1TBasicNode" id="r_afeaffa591b0766582731a450b7ab72ee"><td class="memItemLeft" align="right" valign="top">
+using&#160;</td><td class="memItemRight" valign="bottom"><b>TSocket</b></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac87a484b145d4c00dd8f85fac622808a" id="r_ac87a484b145d4c00dd8f85fac622808a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac87a484b145d4c00dd8f85fac622808a">TNode</a> (TPoller &amp;poller, <a class="el" href="classNNet_1_1NActors_1_1TMessagesFactory.html">TMessagesFactory</a> &amp;factory, <a class="el" href="classNNet_1_1TResolver.html">TResolver</a> &amp;resolver, const std::function&lt; TSocket(const <a class="el" href="classNNet_1_1TAddress.html">TAddress</a> &amp;)&gt; &amp;socketFactory, const <a class="el" href="classNNet_1_1THostPort.html">THostPort</a> &amp;hostPort)</td></tr>
-<tr class="memdesc:ac87a484b145d4c00dd8f85fac622808a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classNNet_1_1NActors_1_1TNode.html" title="Concrete INode implementation for a single remote actor-system endpoint.">TNode</a> but does not connect immediately.  <br /></td></tr>
-<tr class="memitem:a4f470ab4eb98e9bfa3b8a16568481e75" id="r_a4f470ab4eb98e9bfa3b8a16568481e75"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f470ab4eb98e9bfa3b8a16568481e75">~TNode</a> ()</td></tr>
-<tr class="memitem:a8f5739478e7d3070e1419f825227eff3" id="r_a8f5739478e7d3070e1419f825227eff3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f5739478e7d3070e1419f825227eff3">Send</a> (<a class="el" href="classNNet_1_1NActors_1_1TEnvelope.html">TEnvelope</a> &amp;&amp;envelope) override</td></tr>
-<tr class="memdesc:a8f5739478e7d3070e1419f825227eff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes <span class="tt">envelope</span> and appends it to the outbound buffer.  <br /></td></tr>
-<tr class="memitem:a9f005c4a76d32696c9795586670c92f3" id="r_a9f005c4a76d32696c9795586670c92f3"><td class="memItemLeft" align="right" valign="top">std::span&lt; char &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f005c4a76d32696c9795586670c92f3">Acquire</a> (size_t size) override</td></tr>
-<tr class="memitem:aad42b866d192ddc762becb19eca2030b" id="r_aad42b866d192ddc762becb19eca2030b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad42b866d192ddc762becb19eca2030b">Commit</a> (size_t size) override</td></tr>
-<tr class="memdesc:aad42b866d192ddc762becb19eca2030b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks <span class="tt">size</span> previously acquired bytes as ready to send.  <br /></td></tr>
-<tr class="memitem:a6a856cca6c60f6f0b304513e121128e5" id="r_a6a856cca6c60f6f0b304513e121128e5"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a856cca6c60f6f0b304513e121128e5">Offset</a> () const override</td></tr>
-<tr class="memitem:a53bb72c4da0f2cf18ac3f71efe745e2e" id="r_a53bb72c4da0f2cf18ac3f71efe745e2e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53bb72c4da0f2cf18ac3f71efe745e2e">StartConnect</a> () override</td></tr>
-<tr class="memdesc:a53bb72c4da0f2cf18ac3f71efe745e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initiates an async TCP connection if not already connected or connecting.  <br /></td></tr>
-<tr class="memitem:ace1142a9d88ddc5ec84b0bc8e1f85991" id="r_ace1142a9d88ddc5ec84b0bc8e1f85991"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace1142a9d88ddc5ec84b0bc8e1f85991">Drain</a> () override</td></tr>
-<tr class="memdesc:ace1142a9d88ddc5ec84b0bc8e1f85991"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <span class="tt"><a class="el" href="#a53bb72c4da0f2cf18ac3f71efe745e2e" title="Initiates an async TCP connection if not already connected or connecting.">StartConnect()</a></span> then asynchronously writes all buffered bytes to the socket.  <br /></td></tr>
-<tr class="memitem:a3cba9018d29db253b422fdded12fefd4" id="r_a3cba9018d29db253b422fdded12fefd4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNNet_1_1THostPort.html">THostPort</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cba9018d29db253b422fdded12fefd4">GetHostPort</a> () const override</td></tr>
-<tr class="memdesc:a3cba9018d29db253b422fdded12fefd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the remote host:port this node connects to.  <br /></td></tr>
+<tr class="memdesc:ac87a484b145d4c00dd8f85fac622808a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classNNet_1_1NActors_1_1TNode.html" title="The node of the single-thread engine (TActorSystem): a TBasicNode on one loop.">TNode</a> but does not connect immediately.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classNNet_1_1NActors_1_1TBasicNode')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html">NNet::NActors::TBasicNode&lt; TPoller, TNoLock, TDirectWake &gt;</a></td></tr>
+<tr class="memitem:a426f5bd61a17f6aaac456ca296e2ee50 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a426f5bd61a17f6aaac456ca296e2ee50"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a426f5bd61a17f6aaac456ca296e2ee50">~TBasicNode</a> ()</td></tr>
+<tr class="memitem:a0dcda837812470e50d949e5cbd0b2054 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a0dcda837812470e50d949e5cbd0b2054"><td class="memItemLeft" align="right" valign="top">
+&#160;</td><td class="memItemRight" valign="bottom"><b>TBasicNode</b> (const TBasicNode &amp;)=delete</td></tr>
+<tr class="memitem:ab6524919eb5df64983ddad3524ead60a inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_ab6524919eb5df64983ddad3524ead60a"><td class="memItemLeft" align="right" valign="top">
+TBasicNode &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const TBasicNode &amp;)=delete</td></tr>
+<tr class="memitem:ad268a9b5ba3e89a2375bc092958eafd4 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_ad268a9b5ba3e89a2375bc092958eafd4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#ad268a9b5ba3e89a2375bc092958eafd4">Send</a> (<a class="el" href="classNNet_1_1NActors_1_1TEnvelope.html">TEnvelope</a> &amp;&amp;envelope) override</td></tr>
+<tr class="memdesc:ad268a9b5ba3e89a2375bc092958eafd4 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes <span class="tt">envelope</span> and appends it to the outbound buffer.  <br /></td></tr>
+<tr class="memitem:a663dfe3f6b7b55397e8b0a7e1f93c319 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a663dfe3f6b7b55397e8b0a7e1f93c319"><td class="memItemLeft" align="right" valign="top">std::span&lt; char &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a663dfe3f6b7b55397e8b0a7e1f93c319">Acquire</a> (size_t size) final</td></tr>
+<tr class="memitem:a06108671357b2b3d1bf98093b39bd186 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a06108671357b2b3d1bf98093b39bd186"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a06108671357b2b3d1bf98093b39bd186">Commit</a> (size_t size) final</td></tr>
+<tr class="memdesc:a06108671357b2b3d1bf98093b39bd186 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks <span class="tt">size</span> previously acquired bytes as ready to send.  <br /></td></tr>
+<tr class="memitem:ab6898825e46486bdb52c6090200b1bc4 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_ab6898825e46486bdb52c6090200b1bc4"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#ab6898825e46486bdb52c6090200b1bc4">Offset</a> () const final</td></tr>
+<tr class="memitem:a6d6b8e9f169428eb9e92d19911691c49 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a6d6b8e9f169428eb9e92d19911691c49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a6d6b8e9f169428eb9e92d19911691c49">StartConnect</a> () override</td></tr>
+<tr class="memdesc:a6d6b8e9f169428eb9e92d19911691c49 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">The writer connects before it looks for frames.  <br /></td></tr>
+<tr class="memitem:a963c55dfa915a36deee9b0083846fceb inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a963c55dfa915a36deee9b0083846fceb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a963c55dfa915a36deee9b0083846fceb">Drain</a> () override</td></tr>
+<tr class="memdesc:a963c55dfa915a36deee9b0083846fceb inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Not under the producer lock: the writer may run at once and take it.  <br /></td></tr>
+<tr class="memitem:a8882994dc735976a227c03854b493ca1 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode" id="r_a8882994dc735976a227c03854b493ca1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNNet_1_1THostPort.html">THostPort</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a8882994dc735976a227c03854b493ca1">GetHostPort</a> () const override</td></tr>
+<tr class="memdesc:a8882994dc735976a227c03854b493ca1 inherit pub_methods_classNNet_1_1NActors_1_1TBasicNode"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the remote host:port this node connects to.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pro_attribs_classNNet_1_1NActors_1_1TBasicNode"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_classNNet_1_1NActors_1_1TBasicNode')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Attributes inherited from <a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html">NNet::NActors::TBasicNode&lt; TPoller, TNoLock, TDirectWake &gt;</a></td></tr>
+<tr class="memitem:a74dbb024e26884c84173dedf670ac1e9 inherit pro_attribs_classNNet_1_1NActors_1_1TBasicNode" id="r_a74dbb024e26884c84173dedf670ac1e9"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="structNNet_1_1NActors_1_1TNoLock.html">TNoLock</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Lock_</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename TPoller&gt;<br />
-class NNet::NActors::TNode&lt; TPoller &gt;</div><p>Concrete <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1INode.html" title="Interface for a remote node connection in the actor transport layer.">INode</a></span> implementation for a single remote actor-system endpoint. </p>
-<p>Maintains a persistent TCP connection to <span class="tt">hostPort</span>, reconnecting with a 1 s back-off on failure. Outbound messages are accumulated in a growable buffer (<span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TOutputBuffer.html" title="Byte buffer of the outbound stream of TNode: grows without zero-filling.">TOutputBuffer</a></span>) and flushed by <span class="tt"><a class="el" href="#ace1142a9d88ddc5ec84b0bc8e1f85991" title="Calls StartConnect() then asynchronously writes all buffered bytes to the socket.">Drain()</a></span> once the connection is established.</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
+class NNet::NActors::TNode&lt; TPoller &gt;</div><p>The node of the single-thread engine (<span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TActorSystem.html" title="Single-threaded actor runtime.">TActorSystem</a></span>): a <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html" title="INode of an actor engine: producers write frames, and a writer coroutine writes the socket.">TBasicNode</a></span> on one loop. </p>
+<p>The thread of that loop is its only producer, so the producer side takes no lock, and <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a963c55dfa915a36deee9b0083846fceb">Drain</a></span> runs the writer at once.</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classNNet_1_1NActors_1_1TActorSystem.html">TActorSystem</a> sys(&amp;loop.Poller(), 1);</div>
+<div class="line">sys.AddNode(2, std::make_unique&lt;<a class="code hl_function" href="#ac87a484b145d4c00dd8f85fac622808a">TNode&lt;TDefaultPoller&gt;</a>&gt;(loop.Poller(), factory, resolver,</div>
+<div class="line">    [&amp;](<span class="keyword">const</span> <a class="code hl_class" href="classNNet_1_1TAddress.html">TAddress</a>&amp; addr) { return TDefaultPoller::TSocket(loop.Poller(), addr.Domain()); },</div>
+<div class="line">    <a class="code hl_class" href="classNNet_1_1THostPort.html">THostPort</a>(<span class="stringliteral">&quot;host&quot;</span>, 9002)));</div>
+<div class="ttc" id="aclassNNet_1_1NActors_1_1TActorSystem_html"><div class="ttname"><a href="classNNet_1_1NActors_1_1TActorSystem.html">NNet::NActors::TActorSystem</a></div><div class="ttdoc">Single-threaded actor runtime.</div><div class="ttdef"><b>Definition</b> actorsystem.hpp:57</div></div>
+<div class="ttc" id="aclassNNet_1_1NActors_1_1TNode_html_ac87a484b145d4c00dd8f85fac622808a"><div class="ttname"><a href="#ac87a484b145d4c00dd8f85fac622808a">NNet::NActors::TNode::TNode</a></div><div class="ttdeci">TNode(TPoller &amp;poller, TMessagesFactory &amp;factory, TResolver &amp;resolver, const std::function&lt; TSocket(const TAddress &amp;)&gt; &amp;socketFactory, const THostPort &amp;hostPort)</div><div class="ttdoc">Constructs a TNode but does not connect immediately.</div><div class="ttdef"><b>Definition</b> node.hpp:460</div></div>
+<div class="ttc" id="aclassNNet_1_1TAddress_html"><div class="ttname"><a href="classNNet_1_1TAddress.html">NNet::TAddress</a></div><div class="ttdoc">A class representing an IPv4 or IPv6 address (with port).</div><div class="ttdef"><b>Definition</b> address.hpp:38</div></div>
+<div class="ttc" id="aclassNNet_1_1THostPort_html"><div class="ttname"><a href="classNNet_1_1THostPort.html">NNet::THostPort</a></div><div class="ttdoc">A host:port pair that resolves to a TAddress.</div><div class="ttdef"><b>Definition</b> resolver.hpp:261</div></div>
+</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">TPoller</td><td>Poller type (e.g. <span class="tt">TDefaultPoller</span>); determines the socket type. </td></tr>
   </table>
@@ -207,8 +230,8 @@ template&lt;typename TPoller&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Constructs a <a class="el" href="classNNet_1_1NActors_1_1TNode.html" title="Concrete INode implementation for a single remote actor-system endpoint.">TNode</a> but does not connect immediately. </p>
-<p>Call <span class="tt"><a class="el" href="#a53bb72c4da0f2cf18ac3f71efe745e2e" title="Initiates an async TCP connection if not already connected or connecting.">StartConnect()</a></span> or <span class="tt"><a class="el" href="#ace1142a9d88ddc5ec84b0bc8e1f85991" title="Calls StartConnect() then asynchronously writes all buffered bytes to the socket.">Drain()</a></span> to initiate the connection.</p>
+<p>Constructs a <a class="el" href="classNNet_1_1NActors_1_1TNode.html" title="The node of the single-thread engine (TActorSystem): a TBasicNode on one loop.">TNode</a> but does not connect immediately. </p>
+<p>Call <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a6d6b8e9f169428eb9e92d19911691c49">StartConnect()</a></span> or <span class="tt"><a class="el" href="classNNet_1_1NActors_1_1TBasicNode.html#a963c55dfa915a36deee9b0083846fceb">Drain()</a></span> to initiate the connection.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">poller</td><td>Poller used for async I/O and sleep. </td></tr>
@@ -219,250 +242,6 @@ template&lt;typename TPoller&gt; </div>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="a4f470ab4eb98e9bfa3b8a16568481e75" name="a4f470ab4eb98e9bfa3b8a16568481e75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f470ab4eb98e9bfa3b8a16568481e75">&#9670;&#160;</a></span>~TNode()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::~<a class="el" href="#ac87a484b145d4c00dd8f85fac622808a">TNode</a> </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Destroys the coroutines first: a pending write reads <span class="tt">SendBuffer</span> and a pending connect uses <span class="tt">Socket</span>, and on io_uring the kernel keeps reading them until the coroutine's destructor has cancelled the operation. This must not depend on the member declaration order. </p>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a9f005c4a76d32696c9795586670c92f3" name="a9f005c4a76d32696c9795586670c92f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9f005c4a76d32696c9795586670c92f3">&#9670;&#160;</a></span>Acquire()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::span&lt; char &gt; <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::Acquire </td>
-          <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Reserves <span class="tt">size</span> contiguous bytes after the committed ones and returns a span over them. A reservation that is not committed (its writer threw) is reused by the next <span class="tt"><a class="el" href="#a9f005c4a76d32696c9795586670c92f3">Acquire</a></span>. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1IOutputStream.html#a854c4a4f5da48de1ff89a4117d77b525">NNet::NActors::IOutputStream</a>.</p>
-
-</div>
-</div>
-<a id="aad42b866d192ddc762becb19eca2030b" name="aad42b866d192ddc762becb19eca2030b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad42b866d192ddc762becb19eca2030b">&#9670;&#160;</a></span>Commit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::Commit </td>
-          <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Marks <span class="tt">size</span> previously acquired bytes as ready to send. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1IOutputStream.html#a969a7635e7cb95f04f64a8ea4938833d">NNet::NActors::IOutputStream</a>.</p>
-
-</div>
-</div>
-<a id="ace1142a9d88ddc5ec84b0bc8e1f85991" name="ace1142a9d88ddc5ec84b0bc8e1f85991"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace1142a9d88ddc5ec84b0bc8e1f85991">&#9670;&#160;</a></span>Drain()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::Drain </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Calls <span class="tt"><a class="el" href="#a53bb72c4da0f2cf18ac3f71efe745e2e" title="Initiates an async TCP connection if not already connected or connecting.">StartConnect()</a></span> then asynchronously writes all buffered bytes to the socket. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1INode.html#a05cfbd4cc0c13b2d9612da63826badae">NNet::NActors::INode</a>.</p>
-
-</div>
-</div>
-<a id="a3cba9018d29db253b422fdded12fefd4" name="a3cba9018d29db253b422fdded12fefd4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3cba9018d29db253b422fdded12fefd4">&#9670;&#160;</a></span>GetHostPort()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classNNet_1_1THostPort.html">THostPort</a> <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::GetHostPort </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Returns the remote host:port this node connects to. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1INode.html#abc1ae244e8afeb2d7c4daa50813cdaed">NNet::NActors::INode</a>.</p>
-
-</div>
-</div>
-<a id="a6a856cca6c60f6f0b304513e121128e5" name="a6a856cca6c60f6f0b304513e121128e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a856cca6c60f6f0b304513e121128e5">&#9670;&#160;</a></span>Offset()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint64_t <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::Offset </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Stream offset of the next <span class="tt"><a class="el" href="#a9f005c4a76d32696c9795586670c92f3">Acquire</a></span>, or a value congruent to it mod <span class="tt">MaxPayloadAlignment</span>: payloads with <span class="tt">PayloadAlignment</span> are padded relative to it, and only their writers call it. The default suits a stream that keeps each frame in its own buffer. </p>
-
-<p>Reimplemented from <a class="el" href="classNNet_1_1NActors_1_1IOutputStream.html#ae1dedee05738ece6a0853f75e69b7be0">NNet::NActors::IOutputStream</a>.</p>
-
-</div>
-</div>
-<a id="a8f5739478e7d3070e1419f825227eff3" name="a8f5739478e7d3070e1419f825227eff3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f5739478e7d3070e1419f825227eff3">&#9670;&#160;</a></span>Send()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::Send </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classNNet_1_1NActors_1_1TEnvelope.html">TEnvelope</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>envelope</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Serializes <span class="tt">envelope</span> and appends it to the outbound buffer. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1INode.html#a6310c687fc2ab8ad550ab7800dc32908">NNet::NActors::INode</a>.</p>
-
-</div>
-</div>
-<a id="a53bb72c4da0f2cf18ac3f71efe745e2e" name="a53bb72c4da0f2cf18ac3f71efe745e2e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53bb72c4da0f2cf18ac3f71efe745e2e">&#9670;&#160;</a></span>StartConnect()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename TPoller&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classNNet_1_1NActors_1_1TNode.html">NNet::NActors::TNode</a>&lt; TPoller &gt;::StartConnect </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Initiates an async TCP connection if not already connected or connecting. </p>
-
-<p>Implements <a class="el" href="classNNet_1_1NActors_1_1INode.html#ae3c9a882b75c96f9c2120937562f1ff8">NNet::NActors::INode</a>.</p>
 
 </div>
 </div>

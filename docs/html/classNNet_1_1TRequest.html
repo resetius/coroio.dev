@@ -114,7 +114,7 @@ $(function(){initNavTree('classNNet_1_1TRequest.html','','classNNet_1_1TRequest-
 </div><!--header-->
 <div class="contents">
 
-<p>Represents an incoming HTTP/1.1 request.  
+<p>An HTTP/1.1 request: received by <span class="tt"><a class="el" href="classNNet_1_1TWebServer.html" title="HTTP/1.1 server that accepts connections and dispatches to a router.">TWebServer</a></span>, or built to be sent by <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html" title="HTTP/1.1 client over one connected socket.">THttpClient</a></span>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="httpd_8hpp_source.html">httpd.hpp</a>&gt;</code></p>
@@ -123,6 +123,12 @@ $(function(){initNavTree('classNNet_1_1TRequest.html','','classNNet_1_1TRequest-
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9afd0276bd943216ac15adee6dc5ff78" id="r_a9afd0276bd943216ac15adee6dc5ff78"><td class="memItemLeft" align="right" valign="top"><a id="a9afd0276bd943216ac15adee6dc5ff78" name="a9afd0276bd943216ac15adee6dc5ff78"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TRequest</b> (std::string &amp;&amp;header, std::function&lt; <a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; ssize_t &gt;(char *, size_t)&gt; bodyReader, std::function&lt; <a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; std::string &gt;()&gt; chunkHeaderReader={}, std::function&lt; <a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt;()&gt; hangUpWaiter={})</td></tr>
+<tr class="memitem:aaf95f52fb07d1618b19a33f21f613187" id="r_aaf95f52fb07d1618b19a33f21f613187"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf95f52fb07d1618b19a33f21f613187">TRequest</a> (std::string_view method, std::string_view target, const TResponseHeaders &amp;headers={}, std::string_view body={})</td></tr>
+<tr class="memdesc:aaf95f52fb07d1618b19a33f21f613187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a request for <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html#a2234bf7788ce6e36336873b1212fdcf9" title="Sends a request and reads the status line and headers of its response.">THttpClient::Do()</a></span>; the accessors below read it as sent.  <br /></td></tr>
+<tr class="memitem:a9ad7c5a267bc63cab7b0bb9b38db1445" id="r_a9ad7c5a267bc63cab7b0bb9b38db1445"><td class="memItemLeft" align="right" valign="top"><a id="a9ad7c5a267bc63cab7b0bb9b38db1445" name="a9ad7c5a267bc63cab7b0bb9b38db1445"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>TRequest</b> (const TRequest &amp;)=delete</td></tr>
+<tr class="memitem:a8d3da966e792581b23229ba925e018c8" id="r_a8d3da966e792581b23229ba925e018c8"><td class="memItemLeft" align="right" valign="top"><a id="a8d3da966e792581b23229ba925e018c8" name="a8d3da966e792581b23229ba925e018c8"></a>
+TRequest &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const TRequest &amp;)=delete</td></tr>
 <tr class="memitem:a710d83c8fcdadcc85f768d92456d1937" id="r_a710d83c8fcdadcc85f768d92456d1937"><td class="memItemLeft" align="right" valign="top"><a id="a710d83c8fcdadcc85f768d92456d1937" name="a710d83c8fcdadcc85f768d92456d1937"></a>
 std::string_view&#160;</td><td class="memItemRight" valign="bottom"><b>Method</b> () const</td></tr>
 <tr class="memdesc:a710d83c8fcdadcc85f768d92456d1937"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP method string (e.g. <span class="tt">"GET"</span>, <span class="tt">"POST"</span>). <br /></td></tr>
@@ -148,15 +154,65 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>RequireConnectionClos
 <tr class="memitem:aa40d670fc4e0f40d42d86328d7e8dd48" id="r_aa40d670fc4e0f40d42d86328d7e8dd48"><td class="memItemLeft" align="right" valign="top"><a id="aa40d670fc4e0f40d42d86328d7e8dd48" name="aa40d670fc4e0f40d42d86328d7e8dd48"></a>
 const THeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Headers</b> () const</td></tr>
 <tr class="memdesc:aa40d670fc4e0f40d42d86328d7e8dd48"><td class="mdescLeft">&#160;</td><td class="mdescRight">All request headers as a <span class="tt">name → value</span> map (views into the header buffer). <br /></td></tr>
+<tr class="memitem:a78b3b767c284564f585c7f7a461a1e01" id="r_a78b3b767c284564f585c7f7a461a1e01"><td class="memItemLeft" align="right" valign="top"><a id="a78b3b767c284564f585c7f7a461a1e01" name="a78b3b767c284564f585c7f7a461a1e01"></a>
+const TResponseHeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Trailers</b> () const</td></tr>
+<tr class="memdesc:a78b3b767c284564f585c7f7a461a1e01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trailers of a chunked body, once it has been read to its end. <br /></td></tr>
 <tr class="memitem:af317d4adf6a8e780906ca6560059c2a8" id="r_af317d4adf6a8e780906ca6560059c2a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af317d4adf6a8e780906ca6560059c2a8">WaitHangUp</a> ()</td></tr>
 <tr class="memdesc:af317d4adf6a8e780906ca6560059c2a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes when the client closes the connection or shuts down its writing side.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a7d2bb714054a1f8582a85e8f9b76b631" id="r_a7d2bb714054a1f8582a85e8f9b76b631"><td class="memItemLeft" align="right" valign="top"><a id="a7d2bb714054a1f8582a85e8f9b76b631" name="a7d2bb714054a1f8582a85e8f9b76b631"></a>
+class&#160;</td><td class="memItemRight" valign="bottom"><b>NDetail::THttpClientBase</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents an incoming HTTP/1.1 request. </p>
-<p>Constructed by <span class="tt"><a class="el" href="classNNet_1_1TWebServer.html" title="HTTP/1.1 server that accepts connections and dispatches to a router.">TWebServer</a></span> from the parsed request headers and a body-reader callback. The body is read lazily — call <span class="tt"><a class="el" href="#a3eea1a630085a888a06818b369a732b8" title="Reads and returns the entire request body as a string.">ReadBodyFull()</a></span> or <span class="tt"><a class="el" href="#aa213535cdeac26ecaac569e23a866f3e" title="Reads up to size bytes of the request body into buffer.">ReadBodySome()</a></span> to consume it. Both <span class="tt">Content-Length</span> and chunked transfer encoding are supported.</p>
-<p>Header string views (<span class="tt"><a class="el" href="#a710d83c8fcdadcc85f768d92456d1937" title="HTTP method string (e.g. &quot;GET&quot;, &quot;POST&quot;).">Method()</a></span>, <span class="tt"><a class="el" href="#a1649527e8b5d66149657a7f91cac62b1" title="HTTP version string (e.g. &quot;HTTP/1.1&quot;).">Version()</a></span>, values in <span class="tt"><a class="el" href="#aa40d670fc4e0f40d42d86328d7e8dd48" title="All request headers as a name → value map (views into the header buffer).">Headers()</a></span>) reference the internal header buffer and are valid for the lifetime of this object.</p>
+<div class="textblock"><p>An HTTP/1.1 request: received by <span class="tt"><a class="el" href="classNNet_1_1TWebServer.html" title="HTTP/1.1 server that accepts connections and dispatches to a router.">TWebServer</a></span>, or built to be sent by <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html" title="HTTP/1.1 client over one connected socket.">THttpClient</a></span>. </p>
+<p><span class="tt"><a class="el" href="classNNet_1_1TWebServer.html" title="HTTP/1.1 server that accepts connections and dispatches to a router.">TWebServer</a></span> constructs it from the parsed request headers and a body-reader callback. The body is read lazily — call <span class="tt"><a class="el" href="#a3eea1a630085a888a06818b369a732b8" title="Reads and returns the entire request body as a string.">ReadBodyFull()</a></span> or <span class="tt"><a class="el" href="#aa213535cdeac26ecaac569e23a866f3e" title="Reads up to size bytes of the request body into buffer.">ReadBodySome()</a></span> to consume it. Both <span class="tt">Content-Length</span> and chunked transfer encoding are supported.</p>
+<p>Header string views (<span class="tt"><a class="el" href="#a710d83c8fcdadcc85f768d92456d1937" title="HTTP method string (e.g. &quot;GET&quot;, &quot;POST&quot;).">Method()</a></span>, <span class="tt"><a class="el" href="#a1649527e8b5d66149657a7f91cac62b1" title="HTTP version string (e.g. &quot;HTTP/1.1&quot;).">Version()</a></span>, values in <span class="tt"><a class="el" href="#aa40d670fc4e0f40d42d86328d7e8dd48" title="All request headers as a name → value map (views into the header buffer).">Headers()</a></span>) reference the internal header buffer and are valid for the lifetime of this object, so it can be neither copied nor moved. Reading the body of a request built to send throws <span class="tt">std::logic_error</span>.</p>
 <p><span class="tt">hangUpWaiter</span> completes when the client hangs up; <span class="tt"><a class="el" href="classNNet_1_1TWebServer.html" title="HTTP/1.1 server that accepts connections and dispatches to a router.">TWebServer</a></span> passes the connection's <span class="tt"><a class="el" href="classNNet_1_1TSocketBase.html#a1039bddf2bcba3f1277319ab90a5d63e" title="Monitors the socket for remote hang-up (closure).">TSocket::Monitor()</a></span>. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aaf95f52fb07d1618b19a33f21f613187" name="aaf95f52fb07d1618b19a33f21f613187"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf95f52fb07d1618b19a33f21f613187">&#9670;&#160;</a></span>TRequest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NNet::TRequest::TRequest </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const TResponseHeaders &amp;</td>          <td class="paramname"><span class="paramname"><em>headers</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>body</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Builds a request for <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html#a2234bf7788ce6e36336873b1212fdcf9" title="Sends a request and reads the status line and headers of its response.">THttpClient::Do()</a></span>; the accessors below read it as sent. </p>
+<p>Adds <span class="tt">Content-Length</span> for a non-empty <span class="tt">body</span>, and <span class="tt">Content-Length: 0</span> for an empty one of POST, PUT and PATCH, unless <span class="tt">headers</span> has <span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding</span>. HTTP/1.1 needs a <span class="tt">Host</span> header.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if the method is not a token, the target is empty or holds a control character or a space, or a header is invalid as in <span class="tt"><a class="el" href="classNNet_1_1TResponse.html#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">TResponse::SendHeaders()</a></span>. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>if Content-Length is not a number. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a3eea1a630085a888a06818b369a732b8" name="a3eea1a630085a888a06818b369a732b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3eea1a630085a888a06818b369a732b8">&#9670;&#160;</a></span>ReadBodyFull()</h2>
 
@@ -173,7 +229,12 @@ const THeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Heade
 </div><div class="memdoc">
 
 <p>Reads and returns the entire request body as a string. </p>
-<p>Buffers all data up to <span class="tt">Content-Length</span> or until the final chunk. Throws on connection close before body is complete. </p>
+<p>Buffers all data up to <span class="tt">Content-Length</span> or until the final chunk. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the connection closes before the body is complete. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -197,7 +258,13 @@ const THeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Heade
 </div><div class="memdoc">
 
 <p>Reads up to <span class="tt">size</span> bytes of the request body into <span class="tt">buffer</span>. </p>
-<p>Returns bytes read, <span class="tt">0</span> at end-of-body, or a negative retry hint. Respects <span class="tt">Content-Length</span> and chunked encoding transparently. </p>
+<p>Returns bytes read, <span class="tt">0</span> at end-of-body, or a negative retry hint. A zero-size read returns <span class="tt">0</span> without reading; the end of the body is a <span class="tt">0</span> from a non-zero read, or <span class="tt"><a class="el" href="#a2c9b233acab28360ecf86ab3907cbde2" title="Returns true once the full body has been read.">BodyConsumed()</a></span>. Respects <span class="tt">Content-Length</span> and chunked encoding transparently.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the connection closes before the body is complete. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
