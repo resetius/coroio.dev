@@ -114,7 +114,7 @@ $(function(){initNavTree('classNNet_1_1TResponse.html','','classNNet_1_1TRespons
 </div><!--header-->
 <div class="contents">
 
-<p>Builds and sends an HTTP/1.1 response.  
+<p>An HTTP/1.1 response: built and sent by a router handler, or received by <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html#a2234bf7788ce6e36336873b1212fdcf9" title="Sends a request and reads the status line and headers of its response.">THttpClient::Do()</a></span>.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="httpd_8hpp_source.html">httpd.hpp</a>&gt;</code></p>
@@ -123,6 +123,14 @@ $(function(){initNavTree('classNNet_1_1TResponse.html','','classNNet_1_1TRespons
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aff04b30b3127bbb4ac038d80e4209094" id="r_aff04b30b3127bbb4ac038d80e4209094"><td class="memItemLeft" align="right" valign="top"><a id="aff04b30b3127bbb4ac038d80e4209094" name="aff04b30b3127bbb4ac038d80e4209094"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>TResponse</b> (std::function&lt; <a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; ssize_t &gt;(const void *, size_t)&gt; writer)</td></tr>
+<tr class="memitem:a3b4c3dd5f9475bfc6be033f5eb77221c" id="r_a3b4c3dd5f9475bfc6be033f5eb77221c"><td class="memItemLeft" align="right" valign="top"><a id="a3b4c3dd5f9475bfc6be033f5eb77221c" name="a3b4c3dd5f9475bfc6be033f5eb77221c"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>TResponse</b> (const TResponse &amp;)=delete</td></tr>
+<tr class="memitem:aaa6290c988b080b34ef083f2e505ffae" id="r_aaa6290c988b080b34ef083f2e505ffae"><td class="memItemLeft" align="right" valign="top"><a id="aaa6290c988b080b34ef083f2e505ffae" name="aaa6290c988b080b34ef083f2e505ffae"></a>
+TResponse &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const TResponse &amp;)=delete</td></tr>
+<tr class="memitem:a09472ebb44e9efeb8182ad4d2b318050" id="r_a09472ebb44e9efeb8182ad4d2b318050"><td class="memItemLeft" align="right" valign="top"><a id="a09472ebb44e9efeb8182ad4d2b318050" name="a09472ebb44e9efeb8182ad4d2b318050"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>TResponse</b> (TResponse &amp;&amp;)=default</td></tr>
+<tr class="memitem:a9b9abf0432bb87c3d82662ecba139b86" id="r_a9b9abf0432bb87c3d82662ecba139b86"><td class="memItemLeft" align="right" valign="top"><a id="a9b9abf0432bb87c3d82662ecba139b86" name="a9b9abf0432bb87c3d82662ecba139b86"></a>
+TResponse &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (TResponse &amp;&amp;)=default</td></tr>
 <tr class="memitem:a62381a065a5d753d7ec171eeff956994" id="r_a62381a065a5d753d7ec171eeff956994"><td class="memItemLeft" align="right" valign="top"><a id="a62381a065a5d753d7ec171eeff956994" name="a62381a065a5d753d7ec171eeff956994"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>SetStatus</b> (int statusCode)</td></tr>
 <tr class="memdesc:a62381a065a5d753d7ec171eeff956994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the HTTP status code (default is 200). Must be called before <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders</a></span>. <br /></td></tr>
@@ -133,17 +141,36 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>SetHeader</b> (const 
 <tr class="memdesc:a7aa14229338e7cebd3ed818d09653bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the status line and all accumulated headers to the client.  <br /></td></tr>
 <tr class="memitem:a1e7c3ea18798afcae28d93acc777a7a9" id="r_a1e7c3ea18798afcae28d93acc777a7a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e7c3ea18798afcae28d93acc777a7a9">WriteBodyChunk</a> (const char *data, size_t size)</td></tr>
 <tr class="memdesc:a1e7c3ea18798afcae28d93acc777a7a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <span class="tt">data</span> as one chunk using Transfer-Encoding: chunked.  <br /></td></tr>
+<tr class="memitem:ace96640c3a37bd915049b6861117ca0c" id="r_ace96640c3a37bd915049b6861117ca0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace96640c3a37bd915049b6861117ca0c">WriteLastChunk</a> (const TResponseHeaders &amp;trailers={})</td></tr>
+<tr class="memdesc:ace96640c3a37bd915049b6861117ca0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends a chunked body: writes the zero-length last chunk and <span class="tt">trailers</span>.  <br /></td></tr>
 <tr class="memitem:a67156beb4d672e8f0d5f1f0bba182f32" id="r_a67156beb4d672e8f0d5f1f0bba182f32"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67156beb4d672e8f0d5f1f0bba182f32">WriteBodyFull</a> (const std::string &amp;data)</td></tr>
 <tr class="memdesc:a67156beb4d672e8f0d5f1f0bba182f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the full body, sending the headers first if they were not sent yet.  <br /></td></tr>
-<tr class="memitem:a8a2acada6017ca8f60b0a65b4c4eec68" id="r_a8a2acada6017ca8f60b0a65b4c4eec68"><td class="memItemLeft" align="right" valign="top"><a id="a8a2acada6017ca8f60b0a65b4c4eec68" name="a8a2acada6017ca8f60b0a65b4c4eec68"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>IsClosed</b> () const</td></tr>
-<tr class="memdesc:a8a2acada6017ca8f60b0a65b4c4eec68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> if the connection has been closed or an error occurred. <br /></td></tr>
+<tr class="memitem:a8a2acada6017ca8f60b0a65b4c4eec68" id="r_a8a2acada6017ca8f60b0a65b4c4eec68"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a2acada6017ca8f60b0a65b4c4eec68">IsClosed</a> () const</td></tr>
+<tr class="memdesc:a8a2acada6017ca8f60b0a65b4c4eec68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> if the connection ends after this response.  <br /></td></tr>
+<tr class="memitem:a23189a53ebd212d63bb7ec3d03f30528" id="r_a23189a53ebd212d63bb7ec3d03f30528"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23189a53ebd212d63bb7ec3d03f30528">IsComplete</a> () const</td></tr>
+<tr class="memdesc:a23189a53ebd212d63bb7ec3d03f30528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">false</span> while a chunked body has not been ended by its last chunk.  <br /></td></tr>
 <tr class="memitem:a6adf1cf0aa43abd97c929b8d00e090aa" id="r_a6adf1cf0aa43abd97c929b8d00e090aa"><td class="memItemLeft" align="right" valign="top"><a id="a6adf1cf0aa43abd97c929b8d00e090aa" name="a6adf1cf0aa43abd97c929b8d00e090aa"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>StatusCode</b> () const</td></tr>
-<tr class="memdesc:a6adf1cf0aa43abd97c929b8d00e090aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the status code set via <span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span> (default 200). <br /></td></tr>
+<tr class="memdesc:a6adf1cf0aa43abd97c929b8d00e090aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the status code set via <span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span> (default 200), or received. <br /></td></tr>
+<tr class="memitem:afd882f8e87e6b274d3ee91b11aad9e12" id="r_afd882f8e87e6b274d3ee91b11aad9e12"><td class="memItemLeft" align="right" valign="top"><a id="afd882f8e87e6b274d3ee91b11aad9e12" name="afd882f8e87e6b274d3ee91b11aad9e12"></a>
+const TResponseHeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Headers</b> () const</td></tr>
+<tr class="memdesc:afd882f8e87e6b274d3ee91b11aad9e12"><td class="mdescLeft">&#160;</td><td class="mdescRight">The headers set via <span class="tt"><a class="el" href="#aa602f13b21c754ed235c5c77269a1ae6" title="Adds or replaces a response header. Must be called before SendHeaders.">SetHeader</a></span>, or received; for duplicates the last value wins. <br /></td></tr>
+<tr class="memitem:acdc40e5e87c34ca39b41b3e7c1d166fe" id="r_acdc40e5e87c34ca39b41b3e7c1d166fe"><td class="memItemLeft" align="right" valign="top"><a id="acdc40e5e87c34ca39b41b3e7c1d166fe" name="acdc40e5e87c34ca39b41b3e7c1d166fe"></a>
+const TResponseHeaders &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>Trailers</b> () const</td></tr>
+<tr class="memdesc:acdc40e5e87c34ca39b41b3e7c1d166fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trailers of a received chunked body, once it has been read to its end. <br /></td></tr>
+<tr class="memitem:a91f8068e666e3def656234ad548caee5" id="r_a91f8068e666e3def656234ad548caee5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; ssize_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91f8068e666e3def656234ad548caee5">ReadBodySome</a> (char *buffer, size_t size)</td></tr>
+<tr class="memdesc:a91f8068e666e3def656234ad548caee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads up to <span class="tt">size</span> bytes of a received body into <span class="tt">buffer</span>.  <br /></td></tr>
+<tr class="memitem:accd1b7d08f000991bf70fb460425df99" id="r_accd1b7d08f000991bf70fb460425df99"><td class="memItemLeft" align="right" valign="top"><a id="accd1b7d08f000991bf70fb460425df99" name="accd1b7d08f000991bf70fb460425df99"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>BodyConsumed</b> () const</td></tr>
+<tr class="memdesc:accd1b7d08f000991bf70fb460425df99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> once a received body has been read to its end; always for a response to send. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a7d2bb714054a1f8582a85e8f9b76b631" id="r_a7d2bb714054a1f8582a85e8f9b76b631"><td class="memItemLeft" align="right" valign="top"><a id="a7d2bb714054a1f8582a85e8f9b76b631" name="a7d2bb714054a1f8582a85e8f9b76b631"></a>
+class&#160;</td><td class="memItemRight" valign="bottom"><b>NDetail::THttpClientBase</b></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds and sends an HTTP/1.1 response. </p>
+<div class="textblock"><p>An HTTP/1.1 response: built and sent by a router handler, or received by <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html#a2234bf7788ce6e36336873b1212fdcf9" title="Sends a request and reads the status line and headers of its response.">THttpClient::Do()</a></span>. </p>
 <p>Typical usage in a router handler: </p><div class="fragment"><div class="line">response.SetStatus(200);</div>
 <div class="line">response.SetHeader(<span class="stringliteral">&quot;Content-Type&quot;</span>, <span class="stringliteral">&quot;text/plain&quot;</span>);</div>
 <div class="line"><span class="keyword">co_await</span> response.WriteBodyFull(<span class="stringliteral">&quot;hello&quot;</span>);    <span class="comment">// sends headers with Content-Length, then the body</span></div>
@@ -151,8 +178,82 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>StatusCode</b> () cons
 <div class="line">response.SetHeader(<span class="stringliteral">&quot;Transfer-Encoding&quot;</span>, <span class="stringliteral">&quot;chunked&quot;</span>);</div>
 <div class="line"><span class="keyword">co_await</span> response.SendHeaders();</div>
 <div class="line"><span class="keyword">co_await</span> response.WriteBodyChunk(data, size);</div>
-</div><!-- fragment --><p><span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span> and <span class="tt"><a class="el" href="#aa602f13b21c754ed235c5c77269a1ae6" title="Adds or replaces a response header. Must be called before SendHeaders.">SetHeader</a></span> must be called <b>before</b> the headers are sent (by <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders</a></span> or, implicitly, by <span class="tt"><a class="el" href="#a67156beb4d672e8f0d5f1f0bba182f32" title="Writes the full body, sending the headers first if they were not sent yet.">WriteBodyFull</a></span>). After that, only body-write methods may be called. </p>
+<div class="line"><span class="keyword">co_await</span> response.WriteLastChunk();</div>
+</div><!-- fragment --><p><span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span> and <span class="tt"><a class="el" href="#aa602f13b21c754ed235c5c77269a1ae6" title="Adds or replaces a response header. Must be called before SendHeaders.">SetHeader</a></span> must be called <b>before</b> the headers are sent (by <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders</a></span> or, implicitly, by <span class="tt"><a class="el" href="#a67156beb4d672e8f0d5f1f0bba182f32" title="Writes the full body, sending the headers first if they were not sent yet.">WriteBodyFull</a></span>). After that, only body-write methods may be called.</p>
+<p>A received response has its <span class="tt"><a class="el" href="#a6adf1cf0aa43abd97c929b8d00e090aa" title="Returns the status code set via SetStatus (default 200), or received.">StatusCode()</a></span> and <span class="tt"><a class="el" href="#afd882f8e87e6b274d3ee91b11aad9e12" title="The headers set via SetHeader, or received; for duplicates the last value wins.">Headers()</a></span>, and its body is read with <span class="tt"><a class="el" href="#a91f8068e666e3def656234ad548caee5" title="Reads up to size bytes of a received body into buffer.">ReadBodySome()</a></span> through the client that received it. Writing it throws <span class="tt">std::logic_error</span>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a8a2acada6017ca8f60b0a65b4c4eec68" name="a8a2acada6017ca8f60b0a65b4c4eec68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a2acada6017ca8f60b0a65b4c4eec68">&#9670;&#160;</a></span>IsClosed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NNet::TResponse::IsClosed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns <span class="tt">true</span> if the connection ends after this response. </p>
+<p>A response to send ends it with <span class="tt">Connection: close</span>; a received one also with HTTP/1.0, status 101, or a body that lasts until the connection closes. </p>
+
+</div>
+</div>
+<a id="a23189a53ebd212d63bb7ec3d03f30528" name="a23189a53ebd212d63bb7ec3d03f30528"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23189a53ebd212d63bb7ec3d03f30528">&#9670;&#160;</a></span>IsComplete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NNet::TResponse::IsComplete </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns <span class="tt">false</span> while a chunked body has not been ended by its last chunk. </p>
+<p>The client of an incomplete response cannot find its end, so the server closes the connection after the handler. </p>
+
+</div>
+</div>
+<a id="a91f8068e666e3def656234ad548caee5" name="a91f8068e666e3def656234ad548caee5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91f8068e666e3def656234ad548caee5">&#9670;&#160;</a></span>ReadBodySome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; ssize_t &gt; NNet::TResponse::ReadBodySome </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads up to <span class="tt">size</span> bytes of a received body into <span class="tt">buffer</span>. </p>
+<p>Reads through the client that received the response, see <span class="tt"><a class="el" href="classNNet_1_1THttpClient.html" title="HTTP/1.1 client over one connected socket.">THttpClient</a></span>. A zero-size read returns 0 without reading; the end of the body is a 0 from a non-zero read, or <span class="tt"><a class="el" href="#accd1b7d08f000991bf70fb460425df99" title="Returns true once a received body has been read to its end; always for a response to send.">BodyConsumed()</a></span>.</p>
+<dl class="section return"><dt>Returns</dt><dd>Bytes read, or 0 at the end of the body. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>if the response was not received, its client is gone or has sent the next request, or an operation of the client is pending or failed. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>if the connection closes before the end of a Content-Length or chunked body, or the chunked encoding is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a7aa14229338e7cebd3ed818d09653bb1" name="a7aa14229338e7cebd3ed818d09653bb1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7aa14229338e7cebd3ed818d09653bb1">&#9670;&#160;</a></span>SendHeaders()</h2>
 
@@ -169,7 +270,13 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>StatusCode</b> () cons
 </div><div class="memdoc">
 
 <p>Sends the status line and all accumulated headers to the client. </p>
-<p>Call it after <span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span>/<span class="tt"><a class="el" href="#aa602f13b21c754ed235c5c77269a1ae6" title="Adds or replaces a response header. Must be called before SendHeaders.">SetHeader</a></span> and before any body write, except when <span class="tt"><a class="el" href="#a67156beb4d672e8f0d5f1f0bba182f32" title="Writes the full body, sending the headers first if they were not sent yet.">WriteBodyFull</a></span> is the only body write: it sends the headers itself. A repeated call has no effect. </p>
+<p>Call it after <span class="tt"><a class="el" href="#a62381a065a5d753d7ec171eeff956994" title="Sets the HTTP status code (default is 200). Must be called before SendHeaders.">SetStatus</a></span>/<span class="tt"><a class="el" href="#aa602f13b21c754ed235c5c77269a1ae6" title="Adds or replaces a response header. Must be called before SendHeaders.">SetHeader</a></span> and before any body write, except when <span class="tt"><a class="el" href="#a67156beb4d672e8f0d5f1f0bba182f32" title="Writes the full body, sending the headers first if they were not sent yet.">WriteBodyFull</a></span> is the only body write: it sends the headers itself. A repeated call has no effect.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if a header name is not a token or a value holds CR, LF or NUL (RFC 9110, sections 5.1 and 5.5); nothing is sent. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -193,7 +300,13 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>StatusCode</b> () cons
 </div><div class="memdoc">
 
 <p>Writes <span class="tt">data</span> as one chunk using Transfer-Encoding: chunked. </p>
-<p>Call <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders()</a></span> first (without a <span class="tt">Content-Length</span> header). Repeat for each chunk; the final zero-length chunk is sent automatically when the connection closes. </p>
+<p>Call <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders()</a></span> first (without a <span class="tt">Content-Length</span> header). Repeat for each chunk, then end the body with <span class="tt"><a class="el" href="#ace96640c3a37bd915049b6861117ca0c" title="Ends a chunked body: writes the zero-length last chunk and trailers.">WriteLastChunk()</a></span>. A zero <span class="tt">size</span> writes nothing, as a zero-length chunk would end the body.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>after the last chunk of a chunked body. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -213,7 +326,34 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>StatusCode</b> () cons
 </div><div class="memdoc">
 
 <p>Writes the full body, sending the headers first if they were not sent yet. </p>
-<p>If <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders()</a></span> has not been called, sets <span class="tt">Content-Length</span> to the body size (unless <span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding</span> is already set) and sends the headers. If it has, only the body is written. </p>
+<p>If <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders()</a></span> has not been called, sets <span class="tt">Content-Length</span> to the body size (unless <span class="tt">Content-Length</span> or <span class="tt">Transfer-Encoding</span> is already set) and sends the headers. If it has, only the body is written. A chunked body ends with the last chunk. </p>
+
+</div>
+</div>
+<a id="ace96640c3a37bd915049b6861117ca0c" name="ace96640c3a37bd915049b6861117ca0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace96640c3a37bd915049b6861117ca0c">&#9670;&#160;</a></span>WriteLastChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNNet_1_1TFuture.html">TFuture</a>&lt; void &gt; NNet::TResponse::WriteLastChunk </td>
+          <td>(</td>
+          <td class="paramtype">const TResponseHeaders &amp;</td>          <td class="paramname"><span class="paramname"><em>trailers</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ends a chunked body: writes the zero-length last chunk and <span class="tt">trailers</span>. </p>
+<p>Call it after <span class="tt"><a class="el" href="#a7aa14229338e7cebd3ed818d09653bb1" title="Sends the status line and all accumulated headers to the client.">SendHeaders()</a></span> with <span class="tt">Transfer-Encoding: chunked</span>, and announce the trailer names with a <span class="tt">Trailer</span> header. Nothing may be written after it. On HTTP/1.1 without <span class="tt">Connection: close</span> the server then reads the next request on the connection.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>if no chunked body was started, or after the last chunk. </td></tr>
+    <tr><td class="paramname">std::invalid_argument</td><td>if a trailer name is not a token or a value holds CR, LF or NUL (RFC 9110, sections 5.1 and 5.5). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
